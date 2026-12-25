@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Christmas Adventure</title>
+
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  📖 คู่มือแก้ไฟล์นี้ (สำหรับผู้เริ่มต้น)                                  ║
+╠══════════════════════════════════════════════════════════════════════╣
+║  ไฟล์นี้มี 3 ส่วนใหญ่ๆ:                                                ║
+║    1) <style>  = หน้าตา/สี              (แก้เฉพาะสีที่ ✏️ A)           ║
+║    2) <body>   = โครงหน้าเว็บ           (ไม่ต้องแก้)                   ║
+║    3) <script> = ข้อความ/รูป + ตัวเกม   (แก้ที่ ✏️ 1 ถึง ✏️ 9)         ║
+║                                                                      ║
+║  วิธีหาจุดที่ต้องแก้ง่ายๆ:                                              ║
+║    กด Ctrl+F แล้วพิมพ์ "✏️" จะกระโดดไปทีละจุด                           ║
+║    (หรือพิมพ์ "✏️ 1", "✏️ S" ... ตามที่ต้องการ)                          ║
+║                                                                      ║
+║  สรุปสิ่งที่ต้องแก้ทั้งหมด (มี 6 ด่าน):                                  ║
+║    ✏️ A   สีธีมของเว็บ (ไม่บังคับ)                                      ║
+║    ✏️ 1   ชื่อแฟน + ชื่อคุณ                                            ║
+║    ✏️ 2   ข้อความหน้าแรก + ข้อความบนแผนที่เส้นทาง                      ║
+║    ✏️ 3   ด่าน 1: เกมจับของขวัญ     + รูป + ข้อความ                     ║
+║    ✏️ 4   ด่าน 2: เกมจับคู่          + รูป + ข้อความ                     ║
+║    ✏️ 5   ด่าน 3: เกมกรอกรหัสลับ (วันครบรอบ) + คำใบ้ + รูป + ข้อความ   ║
+║    ✏️ 6   ด่าน 4: เกมจำลำดับไฟต้นคริสต์มาส (4 รอบ) + รูป + ข้อความ     ║
+║    ✏️ 7   ด่าน 5: ควิซ              + รูป + ข้อความ                     ║
+║    ✏️ S   เรื่องราวระหว่างทาง (จดหมาย/รูป ที่ Santy เจอกลางทาง)         ║
+║    ✏️ 9   หน้าจบ (รูปสุดท้าย + ข้อความ + ของขวัญจริง)                   ║
+║                                                                      ║
+║  📷 รูปที่ต้องเตรียม (ใส่ในโฟลเดอร์ photos):                             ║
+║    photo1.jpg ... photo4.jpg, photo4b.jpg, photo6.jpg, photo6b.jpg   (รูปของแต่ละด่าน ด่านละ 1 รูป)          ║
+║    photo4b.jpg                 (รูปที่ 2 ของด่าน 4 ที่เพิ่มมา)         ║
+║    story1.jpg  story2a/b/c.jpg (รูปในจดหมายระหว่างทาง)                  ║
+║    final1.jpg ... final5.jpg   (รูปกองๆ หน้าจบ)                        ║
+║                                                                      ║
+║  ⚠️ กฎเหล็ก: ข้อความต้องอยู่ในเครื่องหมาย "..." เสมอ                    ║
+║     และท้ายบรรทัดต้องมี , (จุลภาค) อย่าลบ! ถ้าพังให้กด Ctrl+Z           ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+
+<!-- ฟอนต์น่ารักๆ (ต้องต่อเน็ตถึงจะขึ้น ถ้าไม่มีเน็ตจะใช้ฟอนต์สำรองแทน) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ================================================================
+     ✏️ A — สีธีมของเว็บ (ไม่บังคับ อยากเปลี่ยนสีค่อยมาแก้)
+     รูปแบบ #RRGGBB  ลองหา "color picker" ใน Google เพื่อเลือกสีได้
+     ================================================================ */
+  :root{
+    --sky-top:#1b3553;     /* ท้องฟ้าด้านบน (น้ำเงินกลางคืน) */
+    --sky-bottom:#35607f;  /* ท้องฟ้าด้านล่าง */
+    --paper:#fff6e6;       /* สีกระดาษของการ์ด */
+    --cran:#d9465f;        /* สีปุ่มหลัก (แดงแครนเบอร์รี่) */
+    --cran-dark:#9d2742;   /* สีเงาของปุ่ม */
+    --pine:#2f7d5b;        /* สีเขียวต้นสน */
+    --mustard:#f5b942;     /* สีทอง/เหลือง */
+    --blush:#ffd9dc;       /* สีชมพูอ่อน */
+    --ink:#4b2d2d;         /* สีตัวอักษรและเส้นขอบ (น้ำตาลเข้ม) */
+  }
+
+  /* ================== ส่วนล่างนี้ไม่ต้องแก้ ================== */
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:'Fredoka','Mali','Trebuchet MS',system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(var(--sky-top),var(--sky-bottom)) fixed;
+    padding:max(10px,env(safe-area-inset-top)) 14px calc(150px + env(safe-area-inset-bottom));
+    display:flex;justify-content:center;
+  }
+
+  /* เนินหิมะ + ต้นสนด้านล่าง (ตกแต่งอย่างเดียว) */
+  #hills{position:fixed;left:0;right:0;bottom:0;height:min(34vh,260px);z-index:0;pointer-events:none}
+  #hills svg{width:100%;height:100%;display:block}
+  #snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+  #app{width:100%;max-width:430px;position:relative;z-index:2}
+
+  /* สายไฟประดับ = แถบความคืบหน้า (ไฟติดทีละดวงเมื่อผ่านด่าน) */
+  #garland{position:relative;height:74px;margin:0 6px 4px}
+  #garland svg{position:absolute;left:0;top:0;width:100%;height:30px;overflow:visible}
+  .bulb{position:absolute;width:16px;height:22px;transform:translateX(-50%);
+        border:2.5px solid var(--ink);border-radius:50% 50% 50% 50% / 38% 38% 62% 62%;
+        background:#6b7d8f;transition:background .4s, box-shadow .4s}
+  .bulb::before{content:"";position:absolute;left:50%;top:-7px;width:8px;height:7px;
+        transform:translateX(-50%);background:var(--ink);border-radius:2px 2px 0 0}
+  .bulb.on.c0{background:#ff5d73;box-shadow:0 0 14px 4px #ff5d7388}
+  .bulb.on.c1{background:var(--mustard);box-shadow:0 0 14px 4px #f5b94288}
+  .bulb.on.c2{background:#5fd39a;box-shadow:0 0 14px 4px #5fd39a88}
+  .bulb.on.c3{background:#ff9ed0;box-shadow:0 0 14px 4px #ff9ed088}
+
+  /* การ์ดกระดาษ มีเทปกาวด้านบน เหมือนสมุดสแครปบุ๊ก */
+  .card{
+    position:relative;background:var(--paper);padding:34px 20px 24px;text-align:center;
+    border:3px solid var(--ink);border-radius:26px 20px 28px 22px;
+    box-shadow:6px 7px 0 #0000004d;animation:pop .45s cubic-bezier(.3,1.5,.5,1);
+  }
+  .card::before{ /* เส้นเย็บรอบการ์ด */
+    content:"";position:absolute;inset:7px;border:2px dashed #e8a9b0;border-radius:20px 15px 22px 17px;pointer-events:none}
+  .card::after{ /* เทปกาว */
+    content:"";position:absolute;top:-13px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(-3deg);
+    background:repeating-linear-gradient(45deg,#ffc2c9 0 8px,#fff 8px 16px);opacity:.92;border-radius:3px;
+    box-shadow:0 2px 0 #0002}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+
+  h1,h2{margin:6px 0 8px;line-height:1.15;color:var(--cran);font-weight:700}
+  h1{margin-bottom:18px;font-size:2rem;text-decoration:underline wavy var(--mustard) 3px;text-underline-offset:9px}
+  h2{font-size:1.5rem}
+  p{margin:8px 0;line-height:1.5;font-size:1.02rem}
+  .note{font-family:'Gaegu','Mali','Fredoka',cursive;font-weight:700;font-size:1.55rem;line-height:1.25;margin:14px 6px}
+  .small{font-size:.92rem;opacity:.85}
+  .note.long{font-size:1.2rem;line-height:1.65;text-align:left;font-weight:600}   /* ข้อความยาว (เกิน 160 ตัวอักษร) จะใช้ตัวเล็กลงและชิดซ้ายให้อ่านง่าย */
+
+  /* ปุ่มสติ๊กเกอร์ */
+  .btn{
+    font:inherit;font-weight:600;font-size:1.1rem;color:#fff;background:var(--cran);cursor:pointer;
+    border:3px solid var(--ink);border-radius:18px;padding:11px 26px;margin-top:14px;
+    box-shadow:0 5px 0 var(--ink);transition:transform .08s, box-shadow .08s;touch-action:manipulation}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+  .btn:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+  .btn.light{background:#fff;color:var(--ink)}
+
+  /* ตัวมนุษย์หิมะผู้นำทาง + กรอบคำพูด */
+  .guide{display:flex;align-items:center;gap:12px;text-align:left;margin:4px 0 10px}
+  .guide svg{width:64px;flex:none;overflow:visible}
+  .bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;
+          padding:9px 12px;font-size:.98rem;line-height:1.35}
+  .bubble::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-7px;width:14px;height:14px;
+          background:#fff;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+
+  /* รูปโพลารอยด์ */
+  .polaroid{position:relative;margin:18px auto 8px;width:84%;background:#fff;padding:10px 10px 6px;
+            border:2px solid var(--ink);box-shadow:4px 5px 0 #0003}
+  .polaroid::before{content:"";position:absolute;top:-11px;left:50%;width:70px;height:22px;
+            transform:translateX(-50%) rotate(4deg);background:#fff0a8cc;border-radius:2px}
+  .polaroid img,.ph{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .ph{background:#f6e7d8;display:flex;align-items:center;justify-content:center;padding:14px;
+      font-size:.85rem;color:#8a6a5a;text-align:center;line-height:1.4}
+  .polaroid figcaption{font-family:'Gaegu','Mali',cursive;font-weight:700;font-size:1.35rem;padding:8px 0 4px}
+
+  /* รูปกองๆ หน้าจบ */
+  .pile{position:relative;width:100%;aspect-ratio:5/6.1;margin:14px auto 4px}
+  .pf{position:absolute;width:52%;margin:0;background:#fff;padding:6px 6px 22px;border:2px solid var(--ink);
+      box-shadow:3px 4px 0 #0003;cursor:pointer;transition:transform .2s}
+  .pf img,.pf .ph{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .pf .ph{padding:6px;font-size:.7rem}
+  .memlabel{display:inline-block;margin:6px auto 10px;padding:4px 22px;font-family:'Gaegu','Mali',cursive;font-weight:700;
+            font-size:1.5rem;background:#fff0a8;border:2px solid var(--ink);border-radius:4px;transform:rotate(-2deg);box-shadow:2px 3px 0 #0003}
+
+  /* โฟโต้บูธ (แถบรูปไหลออกจากตู้) */
+  .booth{width:66%;margin:18px auto 8px}
+  .booth-top{position:relative;height:58px;background:var(--red,#d9465f);border:3px solid var(--ink);border-radius:18px 18px 8px 8px;
+             display:flex;align-items:flex-start;justify-content:center;padding-top:7px;box-shadow:3px 4px 0 #0003}
+  .booth-top b{font-size:.8rem;letter-spacing:.08em;color:#fff}
+  .booth-top::after{content:"";position:absolute;left:10%;right:10%;bottom:9px;height:11px;background:#2b1a1a;border-radius:6px}
+  .booth-top i{position:absolute;right:12px;top:10px;width:10px;height:10px;border-radius:50%;background:#ffe066;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .booth-out{width:80%;margin:-2px auto 0;overflow:hidden;padding:0 4px 8px}
+  .strip{background:#fff;border:2px solid var(--ink);border-top:none;padding:8px 8px 2px;transform:translateY(-102%);
+         animation:slideOut 2.4s cubic-bezier(.3,.7,.3,1) .2s forwards;box-shadow:3px 4px 0 #0003}
+  @keyframes slideOut{to{transform:translateY(0)}}
+  .strip img,.strip .ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:2px solid var(--ink);margin-bottom:8px}
+  .strip .ph{padding:6px;font-size:.75rem}
+  .strip-cap{font-family:'Gaegu','Mali',cursive;font-weight:700;font-size:1.25rem;padding:0 0 6px}
+
+  /* พื้นที่เกม */
+  .stat{font-weight:600;color:var(--pine);font-size:1.1rem}
+  .arena{position:relative;height:320px;overflow:hidden;margin-top:8px;touch-action:manipulation;
+         border:3px solid var(--ink);border-radius:18px;
+         background:radial-gradient(#ffffff55 1.5px,transparent 2px) 0 0/34px 34px,
+                    linear-gradient(#25466b,#406d8f)}
+  .arena::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:#f4f9fd;border-top:3px solid var(--ink)}
+  .fall{position:absolute;font-size:2.5rem;line-height:1;padding:6px;cursor:pointer;user-select:none;
+        transition:transform .2s, opacity .2s}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+  .tile{aspect-ratio:1;border:3px solid var(--ink);border-radius:14px;cursor:pointer;user-select:none;
+        display:flex;align-items:center;justify-content:center;font-size:1.9rem;
+        background:radial-gradient(#ffffff66 2px,transparent 2.5px) 0 0/12px 12px,var(--cran);
+        box-shadow:0 3px 0 var(--ink);transition:transform .15s}
+  .tile.up{background:#fff;transform:scale(1.06)}
+  .tile.done{background:#d9f4e4;box-shadow:none;transform:translateY(3px)}
+
+  .slots,.letters{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .slot{width:36px;height:46px;border:3px dashed #d4a0a7;border-radius:10px;display:flex;
+        align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:var(--pine)}
+  .letter{width:46px;height:50px;padding:0;margin:0;font-size:1.3rem;border-radius:14px}
+  .letter.used{opacity:.2;pointer-events:none}
+
+  .opt{display:block;width:100%;text-align:left;margin-top:10px;background:#fff;color:var(--ink);font-size:1.02rem}
+  .opt.right{background:#d9f4e4}
+  .shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+  .gift{font-size:5rem;line-height:1;background:none;border:0;cursor:pointer;margin-top:6px;animation:wiggle 1.6s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  /* แผนที่เส้นทาง */
+  .map{width:100%;height:auto;display:block;margin:10px 0 0;border:3px solid var(--ink);border-radius:18px;background:#e8f3fb}
+  .map .win{fill:#b8c6d6;transition:fill .6s}
+  .map.home-on .win{fill:#ffd36b}
+  .map .node text{font-family:'Fredoka',sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .ring{transform-box:fill-box;transform-origin:center;animation:ring 1.5s ease-out infinite}
+  @keyframes ring{from{transform:scale(1);opacity:.85}to{transform:scale(1.9);opacity:0}}
+
+  .back{font:inherit;font-weight:600;font-size:.9rem;padding:3px 12px;color:var(--ink);background:#fff;cursor:pointer;
+        border:2px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);touch-action:manipulation}
+  .back:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+  .node.done{cursor:pointer}
+
+  /* เกมตีกริ๊นช์ */
+  .holes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .hole{position:relative;aspect-ratio:1;border:3px solid var(--ink);border-radius:50%/42%;background:#eaf3fb;overflow:hidden;
+        padding:0;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 -10px 0 #cfe0f0}
+  .hole .pop{position:absolute;left:0;right:0;bottom:-70%;font-size:2.6rem;line-height:1;text-align:center;transition:bottom .12s}
+  .hole.up .pop{bottom:18%}
+  .hole:active{transform:scale(.96)}
+
+  /* เกมเทรดหุ้น (ไม่ได้ใช้แล้ว) */
+  .trade-top{display:flex;justify-content:space-between;font-weight:600;font-size:1.05rem;color:var(--pine);margin-top:6px}
+  .news{min-height:46px;margin:8px 0;padding:8px 12px;text-align:left;font-weight:600;font-size:.98rem;line-height:1.3;
+        background:#fff;border:2px solid var(--ink);border-radius:12px;display:flex;align-items:center}
+  .news.bull{background:#d9f4e4}
+  .news.bear{background:#ffdede}
+  .chart{width:100%;height:170px;display:block;background:#f4f9fe;border:3px solid var(--ink);border-radius:14px}
+  .tbar{height:10px;margin:10px 0 4px;background:#fff;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+  .tbar i{display:block;height:100%;width:0;background:var(--mustard)}
+  .trade-btns{display:flex;gap:8px}
+  .trade-btns .btn{flex:1;margin-top:8px;padding:10px 4px;font-size:.95rem}
+  .tinfo{font-size:.92rem;font-weight:600;color:var(--ink);min-height:1.4em}
+  .tinfo .up{color:#2f9e6b} .tinfo .dn{color:#d9465f}
+  .btn:disabled{opacity:.4;pointer-events:none}
+
+  /* เกมกรอกรหัส */
+  .code-slots{display:flex;gap:7px;justify-content:center;margin:14px 0 6px}
+  .cslot{width:40px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;
+         border:3px dashed #d4a0a7;border-radius:12px;font-size:1.7rem;font-weight:700;color:var(--ink)}
+  .cslot.on{border-style:solid;border-color:var(--ink)}
+  .cslot.ok{background:#d9f4e4;border-color:var(--pine);color:var(--pine)}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:260px;margin:12px auto 0}
+  .key{font:inherit;font-weight:700;font-size:1.4rem;padding:9px 0;background:#fff;color:var(--ink);cursor:pointer;
+       border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+  .key:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .hintbox{margin:8px 0 0;padding:8px 12px;text-align:left;font-size:.98rem;line-height:1.45;
+           background:#fff4c9;border:2px dashed #d9a93a;border-radius:12px;animation:write .4s}
+
+  /* จิ๊กซอว์ */
+  .puzzle{display:grid;gap:3px;margin-top:10px;padding:3px;background:var(--ink);border:3px solid var(--ink);border-radius:12px}
+  .piece{position:relative;overflow:hidden;aspect-ratio:1;background:#f6e7d8;cursor:pointer;border-radius:4px;touch-action:manipulation}
+  .pimg{position:absolute}
+  .pimg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+  .pnum{position:absolute;left:3px;top:3px;font-size:.72rem;font-weight:700;line-height:1.3;background:#fff;color:var(--ink);border-radius:9px;padding:0 6px;opacity:.9}
+  .piece.sel{outline:4px solid var(--mustard);outline-offset:-4px;z-index:1}
+  .piece.ok::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px #5fd39a;pointer-events:none}
+
+  .big{font-size:3.2rem;line-height:1;margin:2px 0}
+
+  /* จดหมายระหว่างทาง */
+  .paper{margin:12px 0;padding:8px 16px 10px;text-align:left;min-height:96px;transform:rotate(-.7deg);
+          background:#fffdf4 repeating-linear-gradient(transparent 0 32px,#e6d5c0 32px 34px);
+          border:2px solid var(--ink);border-radius:6px;box-shadow:3px 4px 0 #0002}
+  .line{margin:0;font-family:'Gaegu','Mali','Fredoka',cursive;font-weight:700;font-size:1.25rem;line-height:34px;animation:write .5s}
+  .line + .line{margin-top:34px}   /* เว้น 1 บรรทัดระหว่างย่อหน้า */
+  @keyframes write{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* เกมไฟต้นคริสต์มาส */
+  .tree-lights{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:14px auto 4px;max-width:270px}
+  .tbulb{aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);cursor:pointer;font:inherit;font-size:2.3rem;
+         display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 var(--ink);
+         filter:saturate(.7) brightness(.88);transition:transform .1s,filter .1s,box-shadow .1s;touch-action:manipulation}
+  .tbulb.lit{transform:scale(1.1);filter:none;box-shadow:0 0 0 4px #fff,0 0 28px 10px var(--glow)}
+
+  /* เกมขูดหิมะ */
+  .scratch{position:relative;height:230px;margin-top:10px;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff0f3}
+  .secret{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+  .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+
+  [hidden]{display:none!important}
+
+  @media (prefers-reduced-motion:reduce){.card,.shake,.gift,.ring{animation:none}}
+</style>
+</head>
+
+<body>
+<!-- เนินหิมะและต้นสนด้านล่าง (ตกแต่ง ไม่ต้องแก้) -->
+<div id="hills" aria-hidden="true">
+  <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 90 Q90 40 200 85 T400 70 V200 H0Z" fill="#c9deee" stroke="#4b2d2d" stroke-width="3"/>
+    <g stroke="#4b2d2d" stroke-width="3" stroke-linejoin="round">
+      <g transform="translate(40 55)"><path d="M0 0 L16 30 H-16Z M0 14 L20 46 H-20Z" fill="#2f7d5b"/><rect x="-3" y="46" width="6" height="8" fill="#7a4a2a"/></g>
+      <g transform="translate(350 48) scale(.85)"><path d="M0 0 L16 30 H-16Z M0 14 L20 46 H-20Z" fill="#2f7d5b"/><rect x="-3" y="46" width="6" height="8" fill="#7a4a2a"/></g>
+    </g>
+    <path d="M0 140 Q110 100 220 135 T400 120 V200 H0Z" fill="#f6fafe" stroke="#4b2d2d" stroke-width="3"/>
+  </svg>
+</div>
+<canvas id="snow"></canvas>
+
+<div id="app">
+  <div id="garland"></div>   <!-- สายไฟความคืบหน้า -->
+  <div id="screen"></div>    <!-- หน้าจอเกมจะแสดงตรงนี้ -->
+</div>
+
+<script>
+/* ╔═══════════════════════════════════════════════════════════════════╗
+   ║  ✏️✏️✏️  ส่วนที่ต้องแก้ทั้งหมดอยู่ในกล่อง CONFIG ด้านล่างนี้  ✏️✏️✏️     ║
+   ║  ข้อความในเว็บเป็นภาษาอังกฤษ แก้เป็นข้อความของคุณได้เลย              ║
+   ║  (ใส่ภาษาไทยก็ได้ ถ้าอยากให้เว็บเป็นไทย)                              ║
+   ╚═══════════════════════════════════════════════════════════════════╝ */
+const CONFIG = {
+
+  /* ───────────── ✏️ 1  ชื่อ ─────────────
+     herName  = ชื่อ/ชื่อเล่นแฟน (ตอนนี้หน้าแรกไม่ได้ใช้แล้ว เก็บไว้เผื่ออยากใช้ในข้อความอื่น)
+     fromName = ชื่อคุณ (จะขึ้นเซ็นชื่อตอนจบ)                                */
+  herName: "My Love",     // 👉 เช่น "Mina"
+  fromName: "Me",         // 👉 เช่น "Ryu"
+
+  /* ───────────── ✏️ 2  หน้าแรก ─────────────
+     introSays  = คำพูดของมนุษย์หิมะ (ในกรอบคำพูด) แต่ละบรรทัดใน [ ] = ขึ้นบรรทัดใหม่
+     introTitle = หัวข้อใหญ่
+     introText  = ข้อความต้อนรับ แต่ละบรรทัดใน [ ] = 1 ย่อหน้า (เพิ่ม/ลบบรรทัดได้)
+     introSign  = ข้อความเซ็นท้าย (ตัวลายมือ)                         */
+  introSays: [                       // 💬 คำพูดในกรอบคำพูดของมนุษย์หิมะ
+    "Heyyy! I'm Santy Forgor! 🎅🏻",
+    "I'll be your little guide tonight, taking you on a Christmas adventure!"
+  ],
+  introTitle: "Our Little Christmas Adventure 🎄",   // 📝 หัวข้อใหญ่
+  introText: [                       // 💌 ข้อความหน้าแรก (1 บรรทัด = 1 ย่อหน้า)
+    "I made this little game just for you, and I really did my best to make it special. I hope you have fun, enjoy every little part of it, and smile along the way.",
+    "Make sure you finish all the stages, okay? I worked really hard on this just for you."
+  ],
+  introSign: "Luv u auannn❤️",       // ✍️ ข้อความเซ็นท้าย
+
+  /* ข้อความมนุษย์หิมะเชียร์ตอนผ่านแต่ละด่าน (วนใช้ไปเรื่อยๆ) แก้/เพิ่ม/ลบได้ */
+  cheers: [
+    "Yayyy~ You made it! Here's a little something for you.",
+    "Yay❣️ Another little memory unlocked!",
+    "dek auannn",
+    "เอ็นข้อไก่ของแม่🐔",
+    "Last one done! This one is special."
+  ],
+
+  /* ข้อความบนแผนที่เส้นทาง (Frosty กระโดดไปตามทาง)
+     mapTitle = หัวข้อแผนที่
+     mapSays  = ข้อความใต้หัวข้อ มี 6 บรรทัด เรียงตามลำดับ:
+                บรรทัดที่ 1 = ก่อนเริ่มด่าน 1, บรรทัดที่ 2 = หลังผ่านด่าน 1 ... บรรทัดที่ 6 = ถึงบ้านแล้ว
+                (ต้องมีจำนวนเท่ากับ "จำนวนด่าน + 1")                         */
+  mapTitle: "Our Snowy Trail",
+  mapSays: [
+    "Our little trail starts here. Ready?",
+    "Hop hop hop! Stage 2 is next.",
+    "Keep going, you're doing great!",
+    "Halfway there. Can you smell the cocoa?",
+    "One last stop before home.",
+    "We made it! Home sweet home."
+  ],
+  houseButton: "Go inside",   // ปุ่มตอนเดินถึงบ้านแล้ว
+  storyHint: "Santy found something on the trail!",   // ข้อความตอน Frosty หยุดเจอจดหมายกลางทาง
+  storyButton: "Open the note",                        // ปุ่มเปิดจดหมาย
+
+  /* ───────────── ด่านทั้งหมด (เล่นตามลำดับบนลงล่าง) ─────────────
+     แต่ละด่านคือก้อน { ... }, หนึ่งก้อน
+     ✅ เปลี่ยนลำดับ = ย้ายก้อนขึ้น/ลง
+     ✅ ลบด่าน = ลบทั้งก้อน
+     ✅ เพิ่มด่าน = คัดลอกทั้งก้อนไปวางต่อท้าย (ก่อนเครื่องหมาย ])
+     ❌ ห้ามแก้บรรทัด type: ... เพราะเป็นตัวบอกว่าเป็นเกมอะไร               */
+  stages: [
+
+    /* ───────────── ✏️ 3  ด่าน 1: เกมจับของขวัญ ─────────────
+       หน้าจอ: ของขวัญหล่นลงมา ให้แตะให้ครบ                                  */
+    {
+      type: "catch",                  // ❌ ห้ามแก้
+      title: "Catch the Gifts",       // ชื่อด่าน
+      says: "Tap the falling gifts before they land!",  // คำพูดมนุษย์หิมะ (บอกวิธีเล่น)
+      goal: 8,                        // จำนวนของขวัญที่ต้องจับ (มาก = ยาก)
+      photo: "photos/photo1.jpg",     // 📷 ที่อยู่ไฟล์รูป (แก้ชื่อไฟล์ให้ตรงกับรูปของคุณ)
+      caption: "Our First Beach Trip Together<br>@ Interhack Pattaya",   // 📝 ข้อความใต้รูป (<br> = ขึ้นบรรทัดใหม่)
+      message: "5555555 ตลกมากวันเเรกที่เทอทักหาเค้า “นี่เราไม่มีงานทำกันเเล้วจิงดิ” ใครจะคิดว่าประโยคนี้คือการชวนคุยเเละจะมาจีบผม คิดว่าก็เพื่อนกลุ่มเดียวกันทักคุยรึถามกันปกติมั้ง หลังจากนั้นก็วันที่ไปเทอมินอลเค้าเห็นเทอนะเเต่เห็นบางครั้งจริงๆ ส่วนใหญ่เห็นคีนเพราะมันมาเดินกับพวกเค้า เเต่ก็เห็นเทอที่ Nosetea แต่ไม่ได้ทักเพราะเค้าทักพวกไอกันมั้งที่ยืนอยู่ข้างๆเทอเห็นมันซื้อ หลังจากนั้นที่เทอเล่าว่า KFC เค้าไม่เห็นจิงๆไม่ได้จะหนี5555 มาดูรูปแล้วก็ตกคุรเเอบมองผมทำไม<br><br>ต่อไปวันก่อนพิชที่นั่งทำงานทั้งคืนเค้าไหวจิงๆ ไม่ได้เมาเหล้ารึไรด้วยกินไปน้อยม้ากกกก ผมอะห่วงคุนบอกให้คุนนอนเเละพอเเล้วเดะผมทำเองงงง อุตส่าตีเนียนๆจะไปทะเลตอนเทอไล่ไปนอนคิดว่าจะตามมาด้วย โถ่่ไม่ตามมาสักทีค้ตเซ็ง<br><br>ละกลับมาพอลบอกว่าเทอพูดงั้นอีกเซ็งกว่าเดิม โกรธมากตอนนั้นบอกเลยถ้าเทอไม่ทักมาเค้าก็คงไม่คุยกะเทออีกเลย555555 ขี้งอนป้ะล้าาาา<br><br>เลยตีเนียนๆเช้าวันที่พิชเค้าง่วงละอยากนอนมากเเต่ตื่นมาเห็นเเชทเลยตอบเเต่ก้ไม่คิดว่าเทอจะตอบไวขนาดนั้น ละก้ไม่คิดว่าจะมาทะเลด้วย เเค่บอกว่าจะไปเดินทะเลโง่ๆเอง จะเดินนานกว่านั้นเเต่เห็นไม่พูดไรเลยไปแปปเดียวเเละพากลับ คุนไม่คุยกะผมอ้ะะะ เเต่สังเกตอยู่ว่าเดินข้ามถนนละเทอจะขยับมาบังรถให้ น่ารักเน้าะบร้าจิง<br><br>พอกลับมาหลังจากค่ายบนรถบัสเค้าก้ง่วงมากแต่เห็นเทอตอบอยุ่ก้เลยแบบตอบเเชทกลับไม่ยอมนอน เเต่คุนไม่ยอมลาผมมมม ทุกคุนบ้ายบายเค้าหมดเลยตอนกลับยกเว้นเทอออ"  // 💌 ข้อความหวานๆ (<br><br> = เว้นบรรทัดเป็นย่อหน้าใหม่)
+    },
+
+    /* ───────────── ✏️ 4  ด่าน 2: เกมจับคู่ภาพ ─────────────
+       หน้าจอ: เปิดการ์ดทีละ 2 ใบ หาคู่ที่เหมือนกัน                           */
+    {
+      type: "memory",                 // ❌ ห้ามแก้
+      title: "Match the Pairs",
+      says: "Flip two cards at a time and find every pair!",
+      emojis: ["🎄","⛄","🦌","🍪","🧦","🔔"],   // อีโมจิ 6 ตัว = 6 คู่ เปลี่ยนเป็นอะไรก็ได้ เช่น "❤️","🍫","🧸"
+      photo: "photos/photo2.jpg",     // 📷
+      caption: "Our Little Food Adventures",   // 📝
+      message: "เฟิสเดทเเบบหลายคนเริ่มต้นที่โรบินสัน ลาดบัง5555555 ตลกอ้า ชูชิโร่แบบนั่งเงียบๆบิดไปบิดมา เห็นนะว่าแอบมองหน่ะคุ๊นนนน แอบมองผมทำไม๊ คุยก็ไม่คุยกะผม นั่งกินไปยิ้มไป เหมือนจะเก็บทรงอยู่แต่อาจจะยังนะคร้าบบบบ ขนาดเก็บทรงยังโดนเเซวยับ ไม่ไหวอะอ้วรรรร<br><br>หลังจากชูชิโร่ก็ต่อด้วยโมโม่ตลอดไปและตลอดกาล คือเค้าจะชวนเทอไปกินก่อนที่แบบไปคอนเเทดทูที่มอวันนั้นอีกแต่ว่ากลัวว่าเทอจะนิ่งเเละไม่กล้าคุยก็เลยรอเจอพร้อมเพื่อนก่อนดีกว่าค่อยนัดเเยก ขอบคุณก้าบที่เลี้ยงโมโม่ตลอด เป็นร้านที่ไม่เคยได้จ่าย คือคุณจะทำสถิติหรอไม่ให้หารไม่ให้จ่ายร้านนี้หน่ะหื้อ หลังจากนั้นก็กินเเต่ชาบูหมูทะ มีแต่บุฟเฟ่ นี่เราพากันอ้วนชัดๆ แต่สนุกละก็ตลกดีกินข้าวกะเทอ<br><br>โมโม่ครั้งเเรกเค้ากินน้อยมากกก เพราะเทอบอกว่าเทออิ่มเเล้วเเต่เค้ารู้สึกว่าเทอยังไม่อิ่ม หึหึหึ พวกเก๊กอะไม่ไหวๆๆ ถามว่าอยากไปไหนต่อก็ไม่มีแล้วแต่ๆ เดะต๊อยยยย ช่วยกันคิดบ้างผมตันนน เอ็นดูมากวันนั้นเเต่งตัวมากส้ะดีเชียวไม่เคยเห็น ใส่เชิ้ตใส่นาฬิกา ป้าดดดดด พ่อหนุ่มผู้ดีของเเม่55555555 แกล้งเทอสนุกสุดเเย้ะเน้าะ อยู่นั่งกินข้าวข้างๆเค้าหลายๆร้านเเละไปนานๆนั้ลลล"   // 💌 (<br><br> = เว้นบรรทัดเป็นย่อหน้าใหม่)
+    },
+
+    /* ───────────── ✏️ 5  ด่าน 3: เกมกรอกรหัสลับ (วันครบรอบ) ─────────────
+       หน้าจอ: แป้นตัวเลข ให้กรอกรหัสลับ ถ้าติดกดปุ่ม 💡 เพื่อขอคำใบ้ได้ทีละข้อ
+       code  = รหัสที่ถูกต้อง ใส่เป็นตัวเลขล้วนในเครื่องหมาย "..." เช่น "160926" (16 ก.ย. 26)
+               จำนวนช่องบนจอจะเท่ากับจำนวนหลักของรหัสเอง
+       hints = คำใบ้ กดปุ่ม 💡 ทีละข้อ (เพิ่ม/ลบได้ แต่ละข้อคั่นด้วย , ข้อสุดท้ายไม่ต้องมี ,) */
+    {
+      type: "code",                   // ❌ ห้ามแก้
+      title: "Secret Code",
+      says: "Enter our special date to unlock the gate! Stuck? Tap the hint button.",
+      code: "160926",                 // 🔢 รหัสที่ถูกต้อง (ตัวเลขล้วน)
+      hints: [
+        "Hint 1: It was a confusing day... on a confusing morning.",                 // 💡 คำใบ้ข้อ 1
+        "Hint 2: We had just woken up together, and we were playing and teasing each other.",           // 💡 คำใบ้ข้อ 2
+        "Hint 3: It's 6 digits: day, month, then year (DDMMYY)."                     // 💡 คำใบ้ข้อ 3 (ข้อสุดท้ายไม่ต้องมี ,)
+      ],
+      photo: "photos/photo3.jpg",     // 📷
+      caption: "16.09.26",             // 📝
+      message: "วันนี้วันอะรายยยยย หุหุุหุหุหุ ครั้งเเรกที่นอนด้วยกัน คือตอนนั้นเค้าไม่คิดว่าเทอจะมาจริง555555 แบบยังไม่ได้สนิทกันขนาดนั้นด้วยซ้ำอะ ตกใจเล็กๆถึงมากๆ เค้าเห็นหน้าเทอเเล้วเเหละเทอคิดทั้งคืนเเน่ๆว่าจะขอคบตอนไหน เพราะสีหน้าเทอออกว่าเทอคิดอะไรอยู่เเต่ก็ไม่ได้คิดว่าตื่นมาเเล้วเทอจะขอเลย<br><br>ครั้งเเรกก่อนประชุมเค้าง่วงชะมะ เค้าไม่คิดว่าเค้าจะหลับจริงด้วยซ้ำ เค้ากะจะเออนอนเเขนเทอเล่นๆ สรุปหลับเป็นตาย55555 จริงจังเกิน ตอนนอนคุณก็น่ารักนะเนี่่ย เเต่คุณไม่ให้ผมนอนที่หมอนอ้ะ ละเค้าก็ไม่กล้าทับเเขนเทอเพราะกลัวเจ็บเเต่ต้องทับเพราะถ้าไม่ทับจะต้องนอนราบเเล้วมันเตี้ย ขนาดทับเเล้วยังเตี้ยเลย พยายามจะเอาหัวขึ้นไปที่หมอนเเต่ขึ้นไม่ถึงสักที55555<br><br>ละตอนเช้าเค้าอะตั้งใจหอมแก้ม ละก็เอาหน้าเข้าไปใกล้ๆครั้งเเรกเค้าจะยังไม่จุ้บปากเพราะกลัวว่าเเบบจะรุกแรงไปละเทอตกใจมั้ยเเละก็กลัวไวไปไรงี้ ก้เลยเเกล้งๆเอาไปใกล้ๆละเห็นละเทอจะหันเค้าเลยหันด้วย เค้าเลยบอกว่าแหนะมาโดนปากทำไม โบ้ยให้เป็นความผิดเทอ55555 หลังจากนั้นเค้าก้ตีมึนหันหนีทอก้เอาหน้ามาซุกเค้าคิดว่าจะอ้อนรึไรภาพตอนนั้นติดตามาก น่ารักแบบมากๆๆๆตอนที่เทอเอาหน้ามาซุกเเต่อยู่ๆเทอก้ขอเป็นแฟนก้เลยแบบงงๆสภาพตื่นนอนเเบบนั้นเนี่ยนะ55555 ก้น่ายักดีเขินๆไม่ทันตั้งตัว หลังจากนั้นผมก้เลยจุ้บคุณส้ะเลย หมั่นเข้ว หมั่นไส้ไปหมด<br><br>จริงๆแบบตอนเยนวันเเรกที่นอนอะเค้าเเต่งหน้าบางๆด้วยซ้ำ กลัวเทอตกใจหน้าสด55555 ก็เสียวเหมือนกันว่าสิวจะขึ้นมั้ยตลกตัวเองมาก นี่เป็นเรื่องที่ผมไม่เคยบอกคุณ เเต่ตลกกว่านั้นคือวันที่ 16.09.26 ผมให้คุณขับมากินข้าววิดยากะผมตอนเช้า คุณเป็นอะไรจะมาวิดยาทีไรขับเลยทางเข้าตลิด ไม่เคยถึงวิดยาสักทีห้ะอ้วรร555555"   // 💌 (<br><br> = เว้นบรรทัดเป็นย่อหน้าใหม่)
+    },
+
+    /* ───────────── ✏️ 6  ด่าน 4: เกมจำลำดับไฟต้นคริสต์มาส ─────────────
+       หน้าจอ: ไฟ 4 ดวงกะพริบเป็นลำดับ ให้แตะตามลำดับเดิม (ผิดก็ดูใหม่ได้ ไม่มีแพ้)
+       levels = ความยากของแต่ละรอบ (มี 4 รอบ = 4 บรรทัด) แก้ตัวเลขได้:
+         length = จำนวนไฟที่ต้องจำ | gap = เวลาห่างระหว่างไฟ (หน่วย ms ยิ่งน้อยยิ่งเร็ว)
+         flash  = เวลาที่ไฟติดค้าง (ms)                                            */
+    {
+      type: "lights",                 // ❌ ห้ามแก้
+      title: "Light the Tree",
+      says: "Watch the lights blink, then tap them in the same order! It gets trickier each round.",
+      levels: [
+        { length: 2, gap: 750, flash: 420 },   // รอบ 1 ง่าย
+        { length: 3, gap: 750, flash: 420 },   // รอบ 2 ง่าย
+        { length: 5, gap: 620, flash: 340 },   // รอบ 3 ยากขึ้น (จำเยอะขึ้น)
+        { length: 7, gap: 420, flash: 240 }    // รอบ 4 ยากและเร็วขึ้น (ข้อสุดท้ายไม่ต้องมี ,)
+      ],
+      sound: true,                    // true = มีเสียงโน้ตเบาๆ | false = ปิดเสียง
+      photo: "photos/photo4.jpg",     // 📷
+      caption: "Supporter No. 1",     // 📝 ข้อความใต้รูปที่ 1
+      photo2: "photos/photo4b.jpg",   // 📷 รูปที่ 2 (ไม่บังคับ ถ้าไม่อยากมีรูปที่ 2 ให้ลบ 2 บรรทัด photo2 กับ caption2 ทิ้ง)
+      caption2: "เด็กขี้แง",           // 📝 ข้อความใต้รูปที่ 2
+      message: "ก็ขอบคุณที่เวลาเค้าไม่สบายหรือเป็นประจำเดือนเทอจะคอยถามคอยเป็นห่วงว่าเค้าปวดท้องมั้ย ปวดหัวมั้ย เป็นอะไรมากมั้ย กินยารึยัง ถ้าเค้าไม่กินเทอก็จะไปซื้อยามาให้หรือว่าถ้าเป็นอะไรหนักๆ แล้วต้องไปโรงพยาบาลเทอก็จะไปกับเค้าตลอดก็ขอบคุณที่คอยอยู่ข้างๆเค้าตลอดไม่ว่าเค้าจะเป็นอะไรก็ตาม<br><br>แล้วก็ขอโทษด้วยถ้าเกิดว่าที่ผ่านมาทำให้เทอเจ็บหน้าอกเสียใจหรือว่าร้องไห้จนเทอปวดหัว แล้วก็เครียดมากๆ หรือว่าเค้าทำอะไรไม่ดีหรือพูดไม่ดีใส่ก็ขอโทษบางทีเค้าก็อาจจะรู้ตัวแต่ว่าบางทีเขาก็ไม่ได้รู้ตัวว่าเค้าพูดหรือทำสิ่งนั้นลงไปแล้วมันกระทบจิตใจเทอเหมือนกัน<br><br>ไม่ได้มีอะไรก็แค่อยากขอบคุณแล้วก็อยากขอโทษ แล้วก็อีกอย่างหนึ่งคือขอบคุณที่เข้ามาอยู่ในชีวิตเค้าแล้วก็คอยสร้างสีสันสร้างเสียงหัวเราะให้เค้าเหมือนกัน เค้าไม่ได้ทำให้เทอหัวเราะแล้วมีความสุขแค่คนเดียวเทอก็ทำให้เค้าหัวเราะแล้วก็มีความสุขมากๆเหมือนกันในทุกๆวัน ถึงบางวันเราอาจจะต้องมาดีฟท้อคกันก็ตาม555555 แต่ก็รักและก็ขอบคุณนะที่อยู่กับเค้า"   // 💌
+    },
+
+    /* ───────────── ✏️ 7  ด่าน 5: ควิซเรื่องของเรา ─────────────
+       หน้าจอ: คำถามทีละข้อ เลือกคำตอบ (ตอบผิดลองใหม่ได้)                    */
+    {
+      type: "quiz",                   // ❌ ห้ามแก้
+      title: "How Well Do You Know Us?",
+      says: "A few questions about you and me. No pressure!",
+      questions: [
+        // q = คำถาม | options = ตัวเลือก | answer = ลำดับคำตอบที่ถูก (นับจาก 0)
+        //   answer: 0 = ตัวเลือกแรก, 1 = ตัวเลือกที่สอง, 2 = ตัวเลือกที่สาม
+        // ถ้าเป็นคำถามแบบกรอกรหัสตัวเลข ให้ใส่ code: "010307" แทน options/answer (ดูข้อ 5)
+        { q: "Where was our first date?",
+          options: ["The Cinema", "Momo Paradise", "Sushiro"],
+          answer: 1 },                                  // ✅ Momo Paradise (0 = The Cinema, 1 = Momo, 2 = Sushiro)
+        { q: "What day of the week was I born?",
+          options: ["Sunday", "Thursday", "Wednesday"],
+          answer: 1 },                                  // ✅ Thursday (1 มี.ค. 2007 เป็นวันพฤหัสฯ)
+        { q: "What do you think of when you see me?",
+          options: ["Flowers 🌸", "Pigs 🐷", "Both of the above"],
+          answer: 2 },                                  // ✅ Both of the above
+        { q: "What's my favorite color?",
+          options: ["White", "Purple", "Black"],
+          answer: 1 },                                  // ✅ Purple (0 = White, 1 = Purple, 2 = Black)
+        { q: "What's my birthday? Enter it as DDMMYY.",
+          code: "010307" },                             // 🔢 กรอกรหัส 6 หลัก (วัน เดือน ปี)
+        { q: "Who said 'I like you' first?",
+          options: ["Me", "You", "We said it together"],
+          answer: 1 }                                   // ✅ You (0 = Me, 1 = You, 2 = We said it together)
+        // 👉 อยากเพิ่มคำถาม: คัดลอกก้อน { q: ..., options: ..., answer: ... } แล้วใส่ , คั่นก่อนก้อนใหม่
+      ],
+      photo: "photos/photo6.jpg",     // 📷 รูปที่ 1
+      caption: "Dek auan💞",          // 📝 ข้อความใต้รูปที่ 1
+      photo2: "photos/photo6b.jpg",   // 📷 รูปที่ 2 (ไม่อยากมีก็ลบ 2 บรรทัดนี้ได้)
+      caption2: "",                   // 📝 ข้อความใต้รูปที่ 2 (ว่างไว้ได้ หรือใส่ข้อความเอง)
+      message: "ก่อนที่จะไปหน้าสุดท้าย เค้าขอพูดถึงเรื่องเมื่อวานคริสมาสอีฟ 24.12.26 เเละวันที่เราดีฟท้อคกันผ่านๆมาละกัน ไม่รู้จะเริ่มจากไงเลยแฮะ<br><br>ก็เค้าดีใจทุกครั้งเลยนะที่เทอบอกว่าเทอไม่ได้ทำแบบนู้นนี้นั้นมานานมากตั้งเเต่พี่ชายเสีย หรือทำอะไรไม่ได้กับคนอื่น เเต่ทำกับเค้าได้เหมือนที่ทำกับพี่ชาย เค้าดีใจมากๆที่ได้ยินประโยคพวกนี้มันทำให้เค้ารู้สึกว่าเเบบเค้าเป็นเซฟโซนให้เทอเเล้วจริงๆเหมือนกัน<br><br>ถ้าย้อนไปช่วงเเรกๆที่คุยกันที่เค้าเล่าปัญหาเค้าให้เทอ เเต่เทอไม่ค่อยเล่าไรให้เค้าเลยเค้าก็เคยคิดนะว่าหรือว่าเทอไม่ไว้ใจเค้าหรืออะไรรึป่าว เพราะช่วงเเรกๆเทอจะบอกว่าชั่งมันเถอะ ชินเเล้ว เดะก็หาย หรือถ้ามันผุดขึ้นมาอีกไว้ค่อยเล่าอะไรประมาณนี้ ไม่รู้เทอจำได้มั้ย จนช่วงเเรกๆเค้าคิดว่าเค้าอาจจะไม่ใช่พื้นที่ปลอดภัยของเทอ<br><br>แต่อีกมุมเค้าก้คิดว่าไม่หรอกเราเเค่ยังไม่สนิทกัน เพิ่งเริ่มคุยกัน เดี๋ยพอผ่านไปสักพักเทอก็เปิดใจเเละเล่าให้เค้าเอง เค้าก้เลยไม่ได้ไร เเต่ทุกวันนี้เค้าดีใจมากๆที่เทอเล่าเเละเป็นตัวเอง<br><br>ซึ่งเรื่องเมื่อวาน คำพูดที่เค้าเสียใจเค้าเสียใจเพราะเค้าเเค่รู้สึกว่ามันเเรงไป กับเเต่ก่อนเวลาเค้าเล่นอาวีเค้าเคยโดนด่าช่วงเเรกๆที่เค้าเพิ่งหัดเล่นเเล้วมันเป็นประโยคคล้ายๆกับที่เทอพูดเมื่อวานเค้าก็เลยเเค่รู้สึกเจ็บเฉยๆ เเล้วเค้าก้มีเมนด้วยมั้งมันเลยอ่อนไหวคูณหลายเท่า เเต่ถ้าเทอสังเกตเวลาเล่นโรบอกหรือเกมอื่นต่อให้เทอด่าไรเค้าเเรงเเค่ไหนเค้าก้ไม่ไรเลย เพราะเค้าไม่กระทบอะไร55555 หน้าด้าน อิอิ เเค่อาวีเค้าเคยโดนด่าช่วงหัดเล่นเเรกๆเฉยๆมันเลยอาจจะจี้จุด<br><br>เค้าก็เลยจะบอกเทอว่า เทอสามารถเป็นตัวเองเเละเล่นเหมือนเดิมได้เต็มที่เลย เค้าดีใจเเละก็สนุกด้วยเวลาเทอพูดไรติ้งต๊อง55555 เพราะเเรกๆที่เค้าเจอเทอเทอตึงมากจนเค้านั่งคิดตลอดว่าเราจะเข้ากันได้มั้ย ไลฟ์สไตล์ นิสัย การใช้ชีวิตเราจริงๆตรงข้ามกันหมดเลยด้วยซ้ำ ก็ไม่คิดว่าจะเจอจุดที่ลงเอยเเละเข้ากันได้"   // 💌
+    }
+  ],
+
+  /* ───────────── ✏️ S  เรื่องราวระหว่างทาง (จดหมายที่ Frosty เจอกลางทาง) ─────────────
+     แต่ละก้อน { ... }, = จดหมาย/เรื่องเล่า 1 ฉาก
+       after   = จะเจอหลังผ่านด่านที่เท่าไหร่ (นับเป็น 1,2,3...)
+                 0 = เจอก่อนเริ่มด่านแรก | 6 = เจอก่อนเข้าบ้าน (ด่านสุดท้าย)
+                 บนแผนที่จะมีไอคอนจดหมายโผล่ตรงกลางระหว่างด่าน Frosty จะกระโดดไปหยุดที่นั่น
+       icon    = ไอคอนบนแผนที่ (เปลี่ยนเป็นอีโมจิอะไรก็ได้ เช่น "🧦" "🍪" "📮")
+       title   = หัวข้อจดหมาย
+       lines   = ข้อความ แต่ละบรรทัดจะโผล่ทีละบรรทัดเมื่อกดปุ่ม Next (ใส่กี่บรรทัดก็ได้)
+       photo   = รูปประกอบ (จะโชว์หลังอ่านจบ) ถ้าไม่อยากใส่รูป ให้เขียน photo: ""
+       caption = ข้อความใต้รูป
+     ✅ เพิ่มเรื่อง = คัดลอกทั้งก้อนไปวางต่อ (อย่าลืมจุลภาค ,)
+     ✅ ลบเรื่อง = ลบทั้งก้อน     ✅ ใส่หลายเรื่องใน after เดียวกันได้ จะอ่านเรียงกัน */
+  stories: [
+    {
+      after: 0,
+      icon: "🧣",
+      title: "Before we start",
+      lines: [
+        "Psst... Santy here!",                                          // 📝 บรรทัดที่ 1 (กด Next ทีละบรรทัด)
+        "Someone who loves you a lot made this little adventure just for you.",   // 📝 บรรทัดที่ 2
+        "This is our first Christmas together! I hope it's the first of many more. I wanna be together with you for lots of Christmases to come and make more memories together.",  // 📝 บรรทัดที่ 3
+        "I hope this Christmas makes your world more colorful and brings you lots of smiles.",  // 📝 บรรทัดที่ 4
+        "Okayyy, ready? Let's go! ❤️"                                   // 📝 บรรทัดที่ 5 (บรรทัดสุดท้ายไม่ต้องมี ,)
+      ],
+      photo: "",                       // ไม่มีรูป
+      caption: ""
+    },
+    {
+      after: 2,
+      icon: "✉️",
+      title: "A Little Note Under the Tree",
+      lines: [
+        "อันนิ้ ตอนนั้นไปไหนมาฟ้ะ ตลาดหอในมั้งถ้าจำไม่ผิดเเละก็ไม่รู้จะกินไรสุดท้ายจบกาเด้นตลอดไป เป็นครั้งเเรกที่เทอพาไปตึกภาค ผ้มเกร็งเลยคั้บ คนก้เยอะโถ่เอ้ยบอกคนน้อย จำไม่ได้ว่าชวนคอลด้วยยังไง เเละก้จำไม่ได้ว่าเปิดกล้องยังไงเเต่มีรูปครั้งเเรกอยู่ อิอิ ความทรงจำส่วนนั้นได้หายไป555555",   // 📝 ย่อหน้าที่ 1 (กด Next ทีละย่อหน้า)
+        "คือเค้าจำได้เลยเค้าคิดว่าเทอเป็นคนเงียบๆนิ่งๆแบบว่าไม่น่าชอบโทรไรงี้ เลยไม่กล้าชวนบ่อยเเรกๆ สรุปป้าดดดดเทอชวนทุกวันหลังจากช่วงเเรก555555 จนป้าตกกะใจ๊ อินโทเวิ่ดเก๊นิหว่าา ตีเก๊เลยยยย เค้าอึ้งตั้งเเต่แบบเทอเพื่อนเยอะกว่าเค้าละ อินโทเวิ่ดเเต่ภายนอกจิงจิ้งงงง ไม่คุยกะผมสักทีที่ค่ายกว่าจะคุยด้วย ไม่ไหวเลยค้าบพี่น้องชาวร้อคคค",   // 📝 ย่อหน้าที่ 2
+        "มาบอกชอบคนอื่นเเต่ไม่จีบ โถ้ ผมต้องเป็นคนจีบเองไม่ใช่ล้าาา ทำไมถึงเป็นงี้55555 อยากรู้เหมือนกันถ้าเค้าไม่จีบรึเริ่มก่อนเทอจะทำไง เพราะถ้าเค้าไม่จีบรึหยอดเทอจะดูไม่ออกเเน่นอนว่าเค้ารู้สึกยังไงกับเทอ เพราะผมปิดความรู้สึกตัวเองเก่งมากบอกเลย นี่ผมอ่อนข้อให้หร้อกกกก"   // 📝 ย่อหน้าที่ 3 (ย่อหน้าสุดท้ายไม่ต้องมี ,)
+      ],
+      photo: "photos/story1.jpg",      // 📷 รูปประกอบเรื่องที่ 1
+      caption: "Random Day"             // 📝
+    },
+    {
+      after: 4,                        // 👈 จะเจอหลังผ่านด่าน 4 (ก่อนเข้าด่านสุดท้าย)
+      icon: "💌",
+      title: "A Tiny Letter",          // ✏️ หัวข้อจดหมาย (ข้อความด้านล่างเป็นของชั่วคราว แก้ได้เลย)
+      lines: [
+        "หน้านี้คิดอยู่นานว่าาจะใส่รูปหรือว่าจะพูดถึงอะไรดีก็พูดถึงตอนที่เข้าเมืองแล้วก็วันที่ไปเที่ยวแบบว่าเต็มวันด้วยกันละกัน",
+        "ก็มีบางปูและก็ไปในเมืองเมืองที่ไปด้วยกันแบบเต็มวัน เค้าสนุกนะแล้วก็รู้สึกดีเวลาที่ได้ใช้ชีวิตกับเทอทั้งวันเหมือนแบบได้อยู่ด้วยกันจริงๆ ได้มีอะไรทำถึงมันจะมีบางช่วงที่เงียบๆ มึนๆงงๆ หรือว่าไม่รู้ว่าจะไปไหนจะกินอะไรแต่สุดท้ายเขาก็รู้สึกว่ามันก็เป็นโมเม้นที่สนุกผสมงงๆดี",
+        "เค้าก็ไม่ได้หาที่เที่ยวเก่ง พยายามถามเธอตลอดว่าเธออยากกินอะไรมั้ยหรือว่าเธออยากไปที่ไหนมั้ย เพราะว่าบางทีเค้าก็ไม่รู้เหมือนกันว่าจะพาเทอไปไหน ไม่รู้ว่าเทออยากไปไหน ชอบไปที่แบบไหนเค้าก็เลยพยายามถามเทอตลอดแต่สุดท้ายเทอก็จะตอบว่าเอาตามเทอแล้วแต่เทอ ซึ่งมันก็มีทั้งข้อดีข้อเสีย ข้อดีคือเหมือนเค้าโดนตามใจ แต่ข้อเสียก็คือเค้าแค่อยากให้เทอเลือกบ้าง แต่ก็รู้ว่าเทอก็ไม่รู้จะไปไหน เเค่เวลาลาไปเที่ยวแล้วเค้าวางแผนตลอดมันดูแบบว่าไม่เซอร์ไพ้กับตัวเองอ้ะ",
+        "ผมอยากโดนเซอร์ไพรส์บ้างคุณจัดเซอร์ไพรส์แบบชุดใหญ่ไฟกระพริบให้ผมที",
+        "และก็เค้าชอบมากเวลาที่เธอใส่ชุดนักศึกษา555555 ดูเป็นผู้ดีดูเป็นผู้ใหญ่ดูโตแบบหล่อกระแทกใจรูปหล่อของพ่อนี่ขนาดพ่อยังชมเลยเห็นมั้ย55555 ใครก็ชมบอกแล้วคุณมั่นใจในตัวเองหน่อยคับ",
+        "แล้วเวลาที่คุณกินข้าวเนี่ยคุณช่วยเลิกอมข้าวด้วยคุณช่วยเคี้ยวข้าวหน่อยคุณอย่าอมข้าวเข้าใจบ่",
+        "ก็จะปิดจบหน้านี้ว่าไว้ไปเที่ยวด้วยกันอีกนะเเละก็อยู่ไปเที่ยวด้วยกันหลายๆที่ทั้งในและนอกประเทศส์์์์"
+      ],
+      photos: [                        // 📷 รูปในโฟโต้บูธ (ใส่ได้ 3-4 รูป เพิ่ม/ลดบรรทัดได้เลย)
+        "photos/story2a.jpg",
+        "photos/story2b.jpg",
+        "photos/story2c.jpg"
+      ],
+      caption: "อะไรที่งงๆ"            // 📝 ข้อความใต้แถบรูป
+    }
+  ],
+
+  /* ───────────── ✏️ 9  หน้าจบ (เซอร์ไพรส์) ─────────────
+     เมื่อผ่านครบทุกด่านจะเจอรูปสุดท้าย + กล่องของขวัญให้แตะเปิด            */
+  finalTitle: "Merry Christmas!",
+  finalPhotos: [                            // 📷 รูปกองๆ ในหน้าจบ (ใส่ได้ 5 รูป เปลี่ยนชื่อไฟล์/เพิ่ม-ลดได้) แตะรูปเพื่อดึงขึ้นมาข้างบน
+    "photos/final1.jpg",
+    "photos/final2.jpg",
+    "photos/final3.jpg",
+    "photos/final4.jpg",
+    "photos/final5.jpg"
+  ],
+  finalLabel: "Memories 💞",                // 📝 ข้อความป้ายใต้กองรูป
+  finalMessage: "สุดท้ายเเล้วเค้าขอบคุณอีกครั้งนะที่เทอกล้าที่จะทักมาคุยกับเค้าตั้งเเต่ที่ค่าย ขอบคุณที่เปิดใจเเละกล้าลองทำอะไรหลายๆอย่างจากที่ไม่เคยทำหรืออาจจะไม่เป็นตัวเองเเต่ก็ยอมเสี่ยงที่จะทำ ทั้งทำให้เค้าเเละทำให้ตัวเทอดีขึ้น ขอบคุณจริงๆ ถ้าเทอไม่ทักมาคุยด้วยวันนั้นจบค่ายเค้าก็คงไม่ได้คุยกับเทอต่อ ถึงในเเชทช่วงเเรกเค้าจะดูเป็นคนที่คุยเก่ง เเต่จริงๆเค้าก็ไม่ได้กล้าทักใคร เทอทักมาเค้าถึงชวนคุยต่อ5555 เเละก้ขอบคุณที่คอยสร้างสีสันมาโดยตลอด ถึงค้าจะชอบเเกล้งเทอก็เถอะ55555 น่ารัก น่าเอ็นดูดีเวลาเทอโดนเเกล้ง555555 ขอยาดเเกล้งไปตลอดละกันนนนน อิอิอิอิ<br><br>ส่วนคำขอโทษก็ขอโทษไปหมดเเล้ว ก็อยากบอกเทออีกครั้งว่าเทอสามารถเล่นหรือทำอะไรได้เหมือนเดิมจริงๆ เเละก้เรื่องผ่านๆมาที่ทำอะไรไม่ดีกับเทอไปหรือพูดไม่ดีกะเทอก้ขอโทษอีกครั้ง างครั้งเค้าก้ไม่รู้ตัว เค้าเจ็บทุกครั้งที่เทอบอกว่าเค้าพูดเเรงทุกวันเเต่เทอไม่ได้พูดออกมา<br><br>ขอบคุณที่คอยดูเเลเค้าทั้งเวลาสุข เส้า พาไปหาหมอ พาไปเที่ยว พาไปทุกๆที่ที่เค้าอยากไป ขอบคุณที่พาเค้าไปดูพลุ หรือซื้อของเเละพาไปกินข้าวที่เค้าอยากกินอยากไป คริสมาสปีนี้ถึงเค้าจะไม่ได้อยากกินหรือไปที่ที่เค้าอยากไป แต่ว่าเค้าพาเทอมาที่ที่เทออยากกินบ้างนะ ปีหน้าค่อยไปที่ที่เค้าอยาก สลับกันบ้าง อิอิ ชิลลลล ถึงจะนอยรึซึมบ้างเล็กน้อย เเต่ตอนนี้ก้หายหมดเเย้ะ",  // 💌 ข้อความหลัก (ขึ้นย่อหน้าใหม่ด้วย <br><br>)
+  openGiftText: "Open your gift",           // ข้อความบนปุ่มเปิดกล่องของขวัญ
+  surprise: "Merry Christmas and Happy New Year in advance, na auan❤️<br><br>Thank you for coming into my life and being my gift this year. I hope you'll stay my little gift for many, many years to come. And of course, I'll be right here with you too.<br><br>I hope you have the happiest Christmas this year, even happier than all the years before.<br><br>And please, please try to sleep earlier, okay? I'm worried about your health. You stay up so late so often, and I feel like it's all catching up with you. That's probably why you get sick so easily.<br><br>Let's leave all the stress and overthinking behind this year, okay? From this Christmas on, I hope you'll worry a little less and be kinder to yourself.<br><br>I'm right here with you, and I'm not going anywhere.<br><br>Rak na auannnn. ❤️",   // 🎁 ข้อความหลังกดเปิดของขวัญ (ขึ้นย่อหน้าใหม่ด้วย <br><br>)
+  finalSign: "",                            // ✍️ เซ็นชื่อท้ายสุด (ว่างไว้ได้ เพราะข้อความจบด้วย Rak na auannnn อยู่แล้ว)
+  replayText: "Play again"                  // ข้อความบนปุ่มเล่นใหม่
+};
+/* ╔═══════════════════════════════════════════════════════════════════╗
+   ║  จบส่วนที่ต้องแก้ ✅  ด้านล่างคือโค้ดตัวเกม ไม่ต้องแก้อะไรแล้ว            ║
+   ╚═══════════════════════════════════════════════════════════════════╝ */
+
+
+/* ============================ ตัวเกม (ไม่ต้องแก้) ============================ */
+const $screen = document.getElementById('screen');
+const $garland = document.getElementById('garland');
+let cleanup = null;   // ใช้หยุดเกมเก่าเมื่อเปลี่ยนด่าน
+let progress = 0;     // จำนวนด่านที่ผ่านแล้ว (ใช้ตอนกดย้อนกลับไปเล่นด่านเก่า)
+
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
+
+// แสดงหน้าจอใหม่ในการ์ด
+function show(html) {
+  if (cleanup) { cleanup(); cleanup = null; }
+  $screen.innerHTML = `<section class="card">${html}</section>`;
+  window.scrollTo(0, 0);
+}
+
+// มนุษย์หิมะ + กรอบคำพูด
+const SNOWMAN_PARTS = `
+  <g stroke="#4b2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="22" y1="70" x2="6" y2="58" stroke="#7a4a2a"/><line x1="58" y1="70" x2="74" y2="58" stroke="#7a4a2a"/>
+    <circle cx="40" cy="77" r="21" fill="#fff"/><circle cx="40" cy="46" r="16" fill="#fff"/>
+    <path d="M24 38 Q27 12 45 9 Q52 23 56 38Z" fill="#d9465f"/>
+    <rect x="21" y="33" width="38" height="9" rx="4.5" fill="#fff"/><circle cx="47" cy="9" r="5" fill="#fff"/>
+    <rect x="26" y="59" width="28" height="7" rx="3.5" fill="#2f7d5b"/><rect x="46" y="63" width="7" height="14" rx="3" fill="#2f7d5b"/>
+  </g>
+  <circle cx="34" cy="48" r="2.2" fill="#4b2d2d"/><circle cx="46" cy="48" r="2.2" fill="#4b2d2d"/>
+  <path d="M40 51 L48 53.5 L40 55Z" fill="#f08a3c" stroke="#4b2d2d" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="28" cy="54" r="3" fill="#ffb3b8"/><circle cx="52" cy="54" r="3" fill="#ffb3b8"/>
+  <path d="M35 58 Q40 62 45 58" fill="none" stroke="#4b2d2d" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="40" cy="74" r="2" fill="#4b2d2d"/><circle cx="40" cy="84" r="2" fill="#4b2d2d"/>
+`;
+const SNOWMAN = `<svg viewBox="0 0 80 100" aria-hidden="true">${SNOWMAN_PARTS}</svg>`;
+const guide = text => `<div class="guide">${SNOWMAN}<div class="bubble">${text}</div></div>`;
+
+// รูปโพลารอยด์ (ถ้าไม่มีรูปจะแสดงกรอบบอกที่อยู่ไฟล์)
+const photo = (src, cap, tilt) => `<figure class="polaroid" style="transform:rotate(${tilt}deg)">
+  <img src="${src}" alt="" onerror="this.outerHTML='<div class=ph>📷 Put your photo here:<br>'+this.getAttribute('src')+'</div>'">
+  <figcaption>${cap}</figcaption></figure>`;
+
+// 📸 โฟโต้บูธ: แถบรูปไหลออกมาจากช่องใต้ตู้ (ใช้เมื่อจดหมายมี photos: [รูป1, รูป2, รูป3])
+const booth = (srcs, cap) => `<div class="booth"><div class="booth-top"><b>📸 PHOTO BOOTH</b><i></i></div>
+  <div class="booth-out"><div class="strip">
+    ${srcs.map(s => `<img src="${s}" alt="" onerror="this.outerHTML='<div class=ph>📷 Put your photo here:<br>'+this.getAttribute('src')+'</div>'">`).join('')}
+    <div class="strip-cap">${cap || ''}</div></div></div></div>`;
+
+// 🗂️ รูปกองๆ ซ้อนกันแบบสแครปบุ๊ก (หน้าจบ)
+let pileZ = 10;
+const PILE_POS = [[2, 1, -8], [46, 5, 7], [23, 26, -3], [3, 49, 5], [45, 47, -6], [24, 70, 3]];   // [ซ้าย%, บน%, องศาเอียง]
+const pile = (srcs, label) => `<div class="pile">${srcs.map((s, i) => { const p = PILE_POS[i % PILE_POS.length];
+  return `<figure class="pf" style="left:${p[0]}%;top:${p[1]}%;transform:rotate(${p[2]}deg);z-index:${i + 1}">
+    <img src="${s}" alt="" onerror="this.outerHTML='<div class=ph>📷 ${s.replace('photos/', '')}</div>'"></figure>`; }).join('')}</div>
+  <div class="memlabel">${label || ''}</div>`;
+
+// สายไฟความคืบหน้า: n = จำนวนไฟที่ติด
+function lights(n) {
+  const total = CONFIG.stages.length;
+  let bulbs = '';
+  for (let i = 0; i < total; i++) {
+    const t = (i + 1) / (total + 1);
+    const y = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * 40 + t * t * 4;   // ความโค้งของสาย
+    bulbs += `<i class="bulb c${i % 4} ${i < n ? 'on' : ''}" style="left:${t * 100}%;top:${y + 8}px"></i>`;
+  }
+  $garland.innerHTML = `<svg viewBox="0 0 100 30" preserveAspectRatio="none">
+    <path d="M0 4 Q50 40 100 4" fill="none" stroke="#4b2d2d" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>${bulbs}`;
+}
+
+/* ---------- หน้าจอต่างๆ ---------- */
+function intro() {
+  progress = 0; lights(0);
+  const says = [].concat(CONFIG.introSays).join('<br><br>');      // รองรับทั้งข้อความเดียวและหลายบรรทัด
+  const body = [].concat(CONFIG.introText).map(t => `<p>${t}</p>`).join('');
+  show(`${guide(says)}
+    <h1>${CONFIG.introTitle}</h1>
+    ${body}
+    <p class="note">${CONFIG.introSign || ''}</p>
+    <button class="btn" id="go">Start</button>`);
+  document.getElementById('go').onclick = () => hasStory(0) ? storyFlow(0, () => mapScreen(0, null)) : mapScreen(0, null);
+}
+
+function stage(i) {
+  const s = CONFIG.stages[i];
+  lights(progress);
+  const back = i > 0 ? '‹ Previous game' : '‹ Back to trail';        // ปุ่มย้อนกลับ
+  show(`<div style="text-align:left;margin:-8px 0 2px"><button class="back" id="bk">${back}</button></div>
+    <h2>${s.title}</h2>${guide(s.says)}<div id="game"></div>`);
+  document.getElementById('bk').onclick = () => i > 0 ? stage(i - 1) : mapScreen(progress, null);
+  const games = { catch: gameCatch, memory: gameMemory, word: gameWord, code: gameCode, whack: gameWhack, trade: gameTrade, puzzle: gamePuzzle, lights: gameLights, scratch: gameScratch, quiz: gameQuiz };
+  games[s.type](s, document.getElementById('game'), () => reward(i));
+}
+
+function reward(i) {
+  const s = CONFIG.stages[i], last = i === CONFIG.stages.length - 1;
+  const cheer = CONFIG.cheers[i % CONFIG.cheers.length];
+  const replay = i < progress;                                     // เล่นด่านเก่าซ้ำ (ย้อนกลับมา)
+  if (!replay) progress = i + 1;
+  lights(progress);
+  show(`${guide(cheer)}
+    ${photo(s.photo, s.caption, i % 2 ? 2.5 : -2.5)}${s.photo2 ? photo(s.photo2, s.caption2 || '', i % 2 ? -2.5 : 2.5) : ''}
+    <p class="note${s.message.length > 160 ? ' long' : ''}">${s.message}</p>
+    <button class="btn" id="nx">${replay ? 'Back to the trail' : last ? 'Walk to the house' : 'Next stage'}</button>`);
+  document.getElementById('nx').onclick = () => replay ? mapScreen(progress, null)
+    : hasStory(i + 1) ? mapScreen(i + 1, i, 'toStory') : mapScreen(i + 1, i);
+  burst(replay ? 25 : 50);
+}
+
+function finale() {
+  lights(CONFIG.stages.length);
+  show(`<h1>${CONFIG.finalTitle}</h1>
+    ${pile(CONFIG.finalPhotos, CONFIG.finalLabel)}
+    <p class="note${CONFIG.finalMessage.length > 160 ? ' long' : ''}">${CONFIG.finalMessage}</p>
+    <div id="before">
+      <button class="gift" id="gift" aria-label="${CONFIG.openGiftText}">🎁</button><br>
+      <button class="btn" id="open">${CONFIG.openGiftText}</button>
+    </div>
+    <div id="after" hidden>
+      <div class="gift" style="animation:none">💌</div>
+      <p class="note long">${CONFIG.surprise}</p>
+      ${CONFIG.finalSign ? `<p class="note">${CONFIG.finalSign}</p>` : ''}
+      <button class="btn light" id="again">${CONFIG.replayText}</button>
+    </div>`);
+  const open = () => {
+    document.getElementById('before').hidden = true;
+    document.getElementById('after').hidden = false;
+    burst(220);
+  };
+  document.getElementById('gift').onclick = open;
+  document.getElementById('open').onclick = open;
+  document.getElementById('again').onclick = intro;
+  document.querySelectorAll('.pf').forEach(f => f.onclick = () => { f.style.zIndex = ++pileZ; });   // แตะรูป = ดึงขึ้นมาบนสุด
+  burst(80);
+}
+
+/* ---------- แผนที่เส้นทาง: Frosty กระโดดไปตามทางทีละด่าน ---------- */
+const TREE = `<g stroke="#4b2d2d" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="28" width="8" height="12" fill="#7a4a2a"/>
+  <path d="M0 -24 L15 4 H-15Z M0 -10 L19 20 H-19Z M0 2 L23 34 H-23Z" fill="#2f7d5b"/><path d="M0 -24 L6 -13 H-6Z" fill="#fff"/></g>`;
+const TRAIL_D = "M60 425 C60 388 300 405 300 355 C300 310 60 325 60 275 C60 230 300 245 300 195 C300 150 60 160 60 112 C60 82 150 84 252 82";
+const MAP_SVG = `<svg id="map" class="map" viewBox="0 0 360 470" aria-hidden="true">
+  <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ee"/><stop offset="1" stop-color="#f3f9fe"/></linearGradient></defs>
+  <rect width="360" height="470" fill="url(#mg)"/>
+  <!-- ของตกแต่ง: บ่อน้ำแข็ง ต้นสน -->
+  <ellipse cx="250" cy="441" rx="52" ry="17" fill="#9fd0ee" stroke="#4b2d2d" stroke-width="3"/>
+  <path d="M226 439 q8 -5 16 0 M259 445 q8 -5 16 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <g transform="translate(34 362)">${TREE}</g>
+  <g transform="translate(322 292) scale(.9)">${TREE}</g>
+  <g transform="translate(34 205) scale(.95)">${TREE}</g>
+  <g transform="translate(120 440) scale(.7)">${TREE}</g>
+  <g transform="translate(40 52) scale(.8)">${TREE}</g>
+  <g transform="translate(110 40) scale(.6)">${TREE}</g>
+  <!-- ทางเดิน -->
+  <path id="trail" d="${TRAIL_D}" fill="none" stroke="#4b2d2d" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${TRAIL_D}" fill="none" stroke="#f3d9a4" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${TRAIL_D}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+  <!-- บ้านที่ปลายทาง (หน้าต่างจะสว่างเมื่อถึงบ้าน) -->
+  <g transform="translate(296 54)" stroke="#4b2d2d" stroke-width="3" stroke-linejoin="round">
+    <rect x="12" y="-32" width="9" height="16" fill="#9d2742"/>
+    <rect x="-28" y="-4" width="56" height="38" fill="#fff6e6"/>
+    <path d="M-34 -2 L0 -32 L34 -2Z" fill="#d9465f"/>
+    <path d="M-19 -9 L0 -26 L19 -9 Q0 -14 -19 -9Z" fill="#fff" stroke="none"/>
+    <rect x="-19" y="12" width="13" height="22" rx="6" fill="#7a4a2a"/>
+    <rect class="win" x="5" y="8" width="15" height="15" rx="3"/>
+    <path d="M12.5 8 V23 M5 15.5 H20" fill="none" stroke-width="2"/>
+  </g>
+  <g id="nodes"></g>
+  <g id="frosty"><ellipse cx="40" cy="99" rx="24" ry="5" fill="#0003"/>${SNOWMAN_PARTS}</g>
+</svg>`;
+
+/* ---------- เรื่องราวระหว่างทาง ---------- */
+const hasStory = k => (CONFIG.stories || []).some(s => s.after === k);
+
+// เล่นเรื่องทั้งหมดที่ after = k เรียงกัน แล้วเรียก after() เมื่อจบ
+function storyFlow(k, after) {
+  const list = (CONFIG.stories || []).filter(s => s.after === k);
+  let i = 0;
+  const next = () => i < list.length ? storyScreen(list[i++], next) : after();
+  next();
+}
+
+// จดหมาย 1 ฉบับ: ข้อความโผล่ทีละบรรทัด แล้วโชว์รูปตอนท้าย
+function storyScreen(s, next) {
+  const lines = s.lines || [];
+  let shown = 0;
+  show(`<div class="big">${s.icon || '✉️'}</div><h2>${s.title}</h2>
+    <div class="paper" id="lt"></div>
+    <div id="sp" hidden>${s.photos ? booth(s.photos, s.caption) : s.photo ? photo(s.photo, s.caption || '', 2) : ''}</div>
+    <button class="btn" id="sn">Next</button>`);
+  const lt = document.getElementById('lt'), sp = document.getElementById('sp'), sn = document.getElementById('sn');
+  const reveal = () => {
+    if (shown < lines.length) lt.insertAdjacentHTML('beforeend', `<p class="line">${lines[shown++]}</p>`);
+    if (shown >= lines.length) {
+      sn.textContent = 'Continue';
+      if (s.photo || s.photos) { sp.hidden = false; sp.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    }
+  };
+  sn.onclick = () => shown < lines.length ? reveal() : next();
+  reveal();
+}
+
+/* ---------- แผนที่: phase = 'toStory' (กระโดดไปหยุดที่จดหมาย) | 'fromStory' (กระโดดต่อหลังอ่านจบ) ---------- */
+function mapScreen(cur, prev, phase) {
+  const N = CONFIG.stages.length;
+  const toStory = phase === 'toStory', fromStory = phase === 'fromStory';
+  lights(cur);
+  const says = toStory ? (CONFIG.storyHint || '') : ((CONFIG.mapSays || [])[cur] || '');
+  const label = toStory ? (CONFIG.storyButton || 'Open the note')
+              : cur < N ? 'Play: ' + CONFIG.stages[cur].title : CONFIG.houseButton;
+  show(`<h2>${CONFIG.mapTitle}</h2><p>${says}</p>${MAP_SVG}
+    <button class="btn" id="go" style="visibility:hidden">${label}</button>
+    <p class="small" id="mh" style="visibility:hidden;margin:10px 0 0">Tap a ⭐ to replay an earlier game</p>`);
+
+  const svg = document.getElementById('map'), trail = svg.querySelector('#trail');
+  const nodesG = svg.querySelector('#nodes'), frosty = svg.querySelector('#frosty');
+  const btn = document.getElementById('go');
+  const total = trail.getTotalLength();
+  const at = k => total * (0.02 + 0.96 * k / N);                  // ตำแหน่งด่าน k บนเส้นทาง
+  const mid = k => (at(k - 1) + at(k)) / 2;                       // จุดกึ่งกลางระหว่างด่าน k-1 กับ k (ที่วางจดหมาย)
+  const pts = Array.from({ length: N + 1 }, (_, k) => trail.getPointAtLength(at(k)));
+  const storyKs = [...new Set((CONFIG.stories || []).map(s => s.after))].filter(k => k >= 1 && k <= N);
+
+  function drawNodes(c) {
+    const nodes = pts.slice(0, N).map((p, k) => {
+      const st = k < c ? 'done' : k === c ? 'current' : 'locked';
+      const fill = { done: '#2f7d5b', current: '#d9465f', locked: '#8aa3bb' }[st];
+      const txt = { done: ['⭐', 17], current: [k + 1, 19], locked: ['🔒', 15] }[st];
+      return `<g class="node ${st}" data-k="${k}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">
+        ${st === 'current' ? '<circle class="ring" r="19" fill="none" stroke="#d9465f" stroke-width="3"/>' : ''}
+        <circle r="19" fill="${fill}" stroke="#4b2d2d" stroke-width="3"/>
+        <text font-size="${txt[1]}" fill="#fff">${txt[0]}</text></g>`;
+    }).join('');
+    const marks = storyKs.map(k => {
+      const p = trail.getPointAtLength(mid(k));
+      const read = k < cur || (k === cur && !toStory);
+      const icon = (CONFIG.stories.find(s => s.after === k) || {}).icon || '✉️';
+      return `<g class="node" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" opacity="${read ? .55 : 1}">
+        ${!read && k === cur ? '<circle class="ring" r="13" fill="none" stroke="#f5b942" stroke-width="3"/>' : ''}
+        <circle r="13" fill="${read ? '#fff6e6' : '#ffe08a'}" stroke="#4b2d2d" stroke-width="3"/>
+        <text font-size="14">${icon}</text></g>`;
+    }).join('');
+    nodesG.innerHTML = nodes + marks;
+    svg.classList.toggle('home-on', c === N);
+  }
+  const place = (L, lift = 0) => {                                // วาง Frosty บนเส้นทาง (lift = ความสูงที่กระโดด)
+    const p = trail.getPointAtLength(L);
+    frosty.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y - 14 - lift).toFixed(1)}) scale(.6) translate(-40 -98)`);
+  };
+  const show_btn = fn => {
+    btn.style.visibility = 'visible'; btn.onclick = fn;
+    if (cur > 0) document.getElementById('mh').style.visibility = 'visible';
+    svg.onclick = e => { const g = e.target.closest('.node.done'); if (g) stage(+g.dataset.k); };   // แตะดาว = เล่นด่านนั้นซ้ำ
+  };
+
+  const arriveNode = () => {
+    drawNodes(cur); place(at(cur));
+    show_btn(() => cur < N ? stage(cur) : finale());
+    if (cur === N) burst(70);
+  };
+  const arriveStory = () => {
+    drawNodes(prev); place(mid(cur));
+    show_btn(() => storyFlow(cur, () => mapScreen(cur, prev, 'fromStory')));
+  };
+
+  // กระโดดจาก L0 ไป L1 (จำนวนตุ้บขึ้นกับระยะทาง) แล้วเรียก cb
+  function hop(L0, L1, delay, cb) {
+    let raf = 0, cancelled = false;
+    const dist = Math.abs(L1 - L0), dur = Math.max(900, dist * 8.5), hops = Math.max(3, Math.round(dist / 30));
+    const timer = setTimeout(() => {
+      const t0 = performance.now();
+      const step = now => {
+        if (cancelled) return;
+        const t = Math.min(1, (now - t0) / dur);
+        const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        place(L0 + (L1 - L0) * e, Math.abs(Math.sin(t * Math.PI * hops)) * 14);
+        if (t < 1) raf = requestAnimationFrame(step); else cb();
+      };
+      raf = requestAnimationFrame(step);
+    }, delay);
+    cleanup = () => { cancelled = true; clearTimeout(timer); cancelAnimationFrame(raf); };
+  }
+
+  if (toStory) {
+    drawNodes(prev); place(at(prev));
+    reduce ? arriveStory() : hop(at(prev), mid(cur), 500, arriveStory);
+  } else if (fromStory) {
+    drawNodes(prev); place(mid(cur));
+    reduce ? arriveNode() : hop(mid(cur), at(cur), 350, arriveNode);
+  } else if (prev == null || reduce) {
+    arriveNode();
+  } else {
+    drawNodes(prev); place(at(prev));
+    hop(at(prev), at(cur), 500, arriveNode);
+  }
+}
+
+/* ---------- เกม 1: จับของขวัญ ---------- */
+function gameCatch(s, box, done) {
+  let got = 0, running = true, items = [];
+  box.innerHTML = `<div class="stat" id="cnt">🎁 0 / ${s.goal}</div><div class="arena" id="arena"></div>`;
+  const arena = document.getElementById('arena');
+
+  function spawn() {
+    const el = document.createElement('div');
+    el.className = 'fall';
+    el.textContent = ['🎁', '🎁', '⭐', '🎀'][Math.floor(Math.random() * 4)];
+    el.style.left = Math.random() * (arena.clientWidth - 60) + 'px';
+    const it = { el, y: -50, v: 1.3 + Math.random() * 1.3 };
+    el.onpointerdown = () => {
+      if (!running || el.dataset.hit) return;
+      el.dataset.hit = 1; el.style.transform = 'scale(1.7)'; el.style.opacity = 0; got++;
+      document.getElementById('cnt').textContent = `🎁 ${Math.min(got, s.goal)} / ${s.goal}`;
+      if (got >= s.goal) { running = false; setTimeout(done, 400); }
+    };
+    arena.appendChild(el); items.push(it);
+  }
+  const timer = setInterval(() => running && spawn(), 650);
+  (function loop() {
+    if (!running) return;
+    items = items.filter(it => {
+      it.y += it.v; it.el.style.top = it.y + 'px';
+      if (it.y > arena.clientHeight) { it.el.remove(); return false; }   // ตกพื้นแล้วหายไปเฉยๆ
+      return true;
+    });
+    requestAnimationFrame(loop);
+  })();
+  cleanup = () => { running = false; clearInterval(timer); };
+}
+
+/* ---------- เกม 2: จับคู่ภาพ ---------- */
+function gameMemory(s, box, done) {
+  const cards = shuffle([...s.emojis, ...s.emojis]);
+  box.innerHTML = `<div class="grid">${cards.map((_, i) => `<div class="tile" data-i="${i}"></div>`).join('')}</div>`;
+  let open = [], matched = 0, lock = false;
+  box.querySelectorAll('.tile').forEach(t => t.onclick = () => {
+    if (lock || t.classList.contains('up') || t.classList.contains('done')) return;
+    t.classList.add('up'); t.textContent = cards[t.dataset.i]; open.push(t);
+    if (open.length < 2) return;
+    lock = true;
+    const [a, b] = open;
+    if (a.textContent === b.textContent) {
+      a.classList.replace('up', 'done'); b.classList.replace('up', 'done'); open = []; lock = false;
+      if (++matched === s.emojis.length) setTimeout(done, 600);
+    } else {
+      setTimeout(() => { open.forEach(x => { x.classList.remove('up'); x.textContent = ''; }); open = []; lock = false; }, 800);
+    }
+  });
+}
+
+/* ---------- เกม 3: เรียงตัวอักษร ---------- */
+function gameWord(s, box, done) {
+  const word = s.word.toUpperCase(); let pos = 0;
+  const tiles = shuffle(word.split(''));
+  box.innerHTML = `<p class="small">${s.hint}</p>
+    <div class="slots">${word.split('').map(() => '<div class="slot"></div>').join('')}</div>
+    <div class="letters">${tiles.map(c => `<button class="btn letter" data-c="${c}">${c}</button>`).join('')}</div>
+    <button class="btn light" id="rs" style="font-size:.95rem;padding:7px 18px">Reset</button>`;
+  const slots = box.querySelectorAll('.slot'), btns = box.querySelectorAll('.letter');
+  btns.forEach(b => b.onclick = () => {
+    if (b.dataset.c === word[pos]) {
+      slots[pos].textContent = b.dataset.c; b.classList.add('used');
+      if (++pos === word.length) setTimeout(done, 500);
+    } else { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); }
+  });
+  document.getElementById('rs').onclick = () => { pos = 0; slots.forEach(x => x.textContent = ''); btns.forEach(b => b.classList.remove('used')); };
+}
+
+/* ---------- เกมกรอกรหัสลับ + คำใบ้ ---------- */
+function gameCode(s, box, done) {
+  const code = String(s.code).replace(/\D/g, ''), hints = s.hints || [];
+  let entry = '', shownHints = 0, wrong = 0, locked = false;
+  const timers = [];
+  box.innerHTML = `<div class="code-slots" id="cs">${code.split('').map(() => '<div class="cslot"></div>').join('')}</div>
+    <p class="small" id="cmsg" style="min-height:1.5em;margin:4px 0"></p>
+    <div class="keypad">${['1','2','3','4','5','6','7','8','9','✕','0','⌫'].map(k => `<button class="key" data-k="${k}">${k}</button>`).join('')}</div>
+    ${hints.length ? `<button class="btn light" id="chint" style="font-size:.98rem;padding:8px 18px">💡 Show a hint (0/${hints.length})</button><div id="hints"></div>` : ''}`;
+  const slots = box.querySelectorAll('.cslot'), msg = document.getElementById('cmsg'), cs = document.getElementById('cs');
+
+  const paint = () => slots.forEach((el, i) => { el.textContent = entry[i] || ''; el.classList.toggle('on', i < entry.length); });
+  function press(k) {
+    if (locked) return;
+    if (k === '⌫') entry = entry.slice(0, -1);
+    else if (k === '✕') entry = '';
+    else if (entry.length < code.length) entry += k;
+    paint(); msg.textContent = '';
+    if (entry.length === code.length) check();
+  }
+  function check() {
+    locked = true;
+    timers.push(setTimeout(() => {
+      if (entry === code) {
+        slots.forEach(el => el.classList.add('ok')); msg.textContent = 'Unlocked! 🔓';
+        timers.push(setTimeout(done, 900));
+      } else {
+        wrong++; cs.classList.add('shake');
+        msg.textContent = wrong >= 2 && shownHints < hints.length ? 'Not quite... stuck? Tap the hint button 💡' : 'Not quite... try again 💕';
+        timers.push(setTimeout(() => { cs.classList.remove('shake'); entry = ''; paint(); locked = false; }, 600));
+      }
+    }, 350));
+  }
+  box.querySelectorAll('.key').forEach(b => b.onclick = () => press(b.dataset.k));
+  const onKey = e => { if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); };
+  document.addEventListener('keydown', onKey);
+
+  const hintBtn = document.getElementById('chint');
+  if (hintBtn) hintBtn.onclick = () => {
+    if (shownHints >= hints.length) return;
+    document.getElementById('hints').insertAdjacentHTML('beforeend', `<div class="hintbox">${hints[shownHints++]}</div>`);
+    hintBtn.textContent = shownHints >= hints.length ? '💡 All hints shown' : `💡 Show a hint (${shownHints}/${hints.length})`;
+    if (shownHints >= hints.length) hintBtn.disabled = true;
+  };
+  cleanup = () => { timers.forEach(clearTimeout); document.removeEventListener('keydown', onKey); };
+}
+
+/* ---------- เกม 4: จิ๊กซอว์รูปภาพ (แตะ 2 ชิ้นเพื่อสลับ) ---------- */
+function gamePuzzle(s, box, done) {
+  const n = s.size || 3, total = n * n;
+  let order = shuffle([...Array(total).keys()]);
+  while (order.every((v, i) => v === i)) order = shuffle(order);   // ไม่ให้เริ่มมาเสร็จแล้ว
+  let sel = null, finished = false;
+  box.innerHTML = `<div class="stat" id="pzs"></div><div class="puzzle" id="pz" style="grid-template-columns:repeat(${n},1fr)"></div>`;
+  const board = document.getElementById('pz'), stat = document.getElementById('pzs');
+
+  function render() {
+    board.innerHTML = order.map((piece, pos) => {
+      const r = Math.floor(piece / n), c = piece % n;
+      return `<div class="piece${sel === pos ? ' sel' : ''}${piece === pos ? ' ok' : ''}" data-pos="${pos}">
+        <div class="pimg" style="width:${n * 100}%;height:${n * 100}%;left:${-c * 100}%;top:${-r * 100}%">
+          <img src="${s.photo}" alt="" draggable="false" onerror="this.remove()"></div>
+        ${s.showNumbers === false ? '' : `<span class="pnum">${piece + 1}</span>`}</div>`;
+    }).join('');
+    stat.textContent = `🧩 ${order.filter((p, i) => p === i).length} / ${total}`;
+    board.querySelectorAll('.piece').forEach(el => el.onclick = () => tap(+el.dataset.pos));
+  }
+  function tap(pos) {
+    if (finished) return;
+    if (sel === null) sel = pos;
+    else if (sel === pos) sel = null;
+    else { [order[sel], order[pos]] = [order[pos], order[sel]]; sel = null; }
+    render();
+    if (order.every((v, i) => v === i)) { finished = true; setTimeout(done, 800); }
+  }
+  render();
+}
+
+/* ---------- เกม 5: จำลำดับไฟต้นคริสต์มาส (4 รอบ ยากขึ้นเรื่อยๆ) ---------- */
+function gameLights(s, box, done) {
+  // levels: ความยากแต่ละรอบ (แก้ได้ที่ ✏️ 6)  length=จำนวนไฟ gap=ระยะห่าง(ms) flash=เวลาไฟติด(ms)
+  const levels = s.levels || [
+    { length: 2, gap: 750, flash: 420 }, { length: 3, gap: 750, flash: 420 },
+    { length: 5, gap: 620, flash: 340 }, { length: 7, gap: 420, flash: 240 }];
+  const COLORS = ['#ff7a8a', '#f5b942', '#5fd39a', '#7cc4ff'], ICONS = ['❤️', '⭐', '🍀', '❄️'];
+  let seq = [], pos = 0, round = 0, accepting = false, AC = null;
+  const timers = [];
+  box.innerHTML = `<div class="stat" id="lst"></div><p class="small" id="lmsg" style="min-height:1.5em;margin:4px 0"></p>
+    <div class="tree-lights">${COLORS.map((c, i) => `<button class="tbulb" data-i="${i}" style="background:${c};--glow:${c}" aria-label="Light ${i + 1}">${ICONS[i]}</button>`).join('')}</div>`;
+  const bulbs = box.querySelectorAll('.tbulb'), msg = document.getElementById('lmsg'), st = document.getElementById('lst');
+
+  function tone(i) {                                               // เสียงโน้ตสั้นๆ (ปิดได้ที่ sound: false)
+    if (s.sound === false) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+      o.type = 'sine'; o.frequency.value = [392, 494, 587, 784][i];
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .4);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + .42);
+    } catch (e) { /* เบราว์เซอร์ไม่รองรับเสียงก็ไม่เป็นไร */ }
+  }
+  const flash = (i, ms) => { bulbs[i].classList.add('lit'); tone(i); timers.push(setTimeout(() => bulbs[i].classList.remove('lit'), ms)); };
+  function playSeq() {
+    const L = levels[round];
+    accepting = false; pos = 0; msg.textContent = 'Watch the lights...';
+    seq.forEach((v, k) => timers.push(setTimeout(() => flash(v, L.flash), 700 + k * L.gap)));
+    timers.push(setTimeout(() => { accepting = true; msg.textContent = 'Your turn!'; }, 700 + seq.length * L.gap));
+  }
+  function startRound() {
+    while (seq.length < levels[round].length) seq.push(Math.floor(Math.random() * 4));
+    st.textContent = `💡 Round ${round + 1} / ${levels.length}${round >= 2 ? ' 🔥' : ''}`;
+    playSeq();
+  }
+  bulbs.forEach((b, i) => b.onclick = () => {
+    if (!accepting) return;
+    flash(i, 260);
+    if (i === seq[pos]) {
+      if (++pos === seq.length) {
+        accepting = false;
+        if (round >= levels.length - 1) { msg.textContent = 'Perfect!'; timers.push(setTimeout(done, 900)); }
+        else { round++; msg.textContent = round >= 2 ? 'Nice! It gets trickier...' : 'Nice!'; timers.push(setTimeout(startRound, 1000)); }
+      }
+    } else {
+      accepting = false; msg.textContent = 'Oops! Watch again...';
+      b.classList.add('shake'); timers.push(setTimeout(() => b.classList.remove('shake'), 400));
+      timers.push(setTimeout(playSeq, 1200));
+    }
+  });
+  timers.push(setTimeout(startRound, 600));
+  cleanup = () => { timers.forEach(clearTimeout); if (AC) AC.close().catch(() => {}); };
+}
+
+/* ---------- เกมเทรดหุ้นซานต้า: ซื้อตอนข่าวดี ขายตอนข่าวร้าย ---------- */
+function gameWhack(s, box, done) {
+  /* 🔨 ตีกริ๊นช์: ตัวโผล่จากกองหิมะ แตะให้ทัน! ถ้าเจอหัวใจ 💖 ห้ามตี (โดนแล้วเสียแต้ม) */
+  const GOAL = s.goal || 10, LIFE = s.speed || 1100;
+  const BAD = ['😈', '👹', '🤡'], MSGS = ['Bonk! 💥', 'Take that, Grinch!', 'Ouch! 😵', 'Gotcha!', 'Boop! 🔨', 'Not on my watch!'];
+  box.innerHTML = `<div class="trade-top"><span id="wc"></span><span id="ws"></span></div>
+    <div class="holes" id="wh"></div><div class="small" id="wm" style="min-height:1.6em;margin-top:10px"></div>`;
+  const grid = document.getElementById('wh'), msg = document.getElementById('wm');
+  const cells = [];
+  for (let k = 0; k < 9; k++) {
+    const c = document.createElement('button'); c.className = 'hole'; c.innerHTML = '<span class="pop"></span>';
+    c.onclick = () => hit(k); grid.appendChild(c); cells.push({ el: c, pop: c.firstChild, kind: null, to: 0 });
+  }
+  let score = 0, over = false, loop = 0; const timers = [];
+  const info = () => { document.getElementById('wc').textContent = `🔨 ${score} / ${GOAL}`; };
+  const hideC = k => { const c = cells[k]; clearTimeout(c.to); c.kind = null; c.el.classList.remove('up'); };
+  function spawn() {
+    if (over) return;
+    const free = cells.map((c, k) => k).filter(k => !cells[k].kind), k = free[Math.floor(Math.random() * free.length)];
+    if (k === undefined) return;
+    const c = cells[k], love = Math.random() < .2;
+    c.kind = love ? 'love' : 'bad'; c.pop.textContent = love ? '💖' : BAD[Math.floor(Math.random() * BAD.length)];
+    c.el.classList.add('up'); c.to = setTimeout(() => hideC(k), LIFE);
+  }
+  function hit(k) {
+    const c = cells[k]; if (over || !c.kind) return;
+    if (c.kind === 'bad') {
+      score++; msg.textContent = MSGS[Math.floor(Math.random() * MSGS.length)]; hideC(k); burst(8); info();
+      if (score >= GOAL) { over = true; clearInterval(loop); msg.textContent = 'All Grinches defeated! 🎉'; timers.push(setTimeout(done, 1200)); }
+    } else {
+      score = Math.max(0, score - 1); msg.textContent = "Nooo, that's the love! 🥺 (-1)"; hideC(k); info();
+    }
+  }
+  info(); loop = setInterval(spawn, Math.max(450, LIFE * .55)); spawn();
+  cleanup = () => { over = true; clearInterval(loop); timers.forEach(clearTimeout); cells.forEach(c => clearTimeout(c.to)); };
+}
+
+function gameTrade(s, box, done) {
+  /* 📈 เกมเทรดหุ้นแบบเหมือนจริง: กราฟแท่งเทียน 1 แท่ง = 1 วัน / ซื้อขายเป็นสัดส่วน 25% 50% ทั้งหมด / มีต้นทุนเฉลี่ย กำไรขาดทุน */
+  const START = s.start || 1000, GOAL = s.goal || 1200, TICK = s.tickMs || 1100;
+  const WAVES = 6, PER = 5, TOTAL = WAVES * PER;                 // 6 ช่วงข่าว ช่วงละ 5 วัน = 30 แท่ง
+  const BULL = ['📈 Santa just hired 100 extra elves!', '📈 Cookie sales hit a record high!', "📈 Rudolph's nose went viral!",
+                '📈 Everyone wants hot cocoa today!', '📈 Big sleigh upgrade announced!', '📈 Gift orders are pouring in!'];
+  const BEAR = ['📉 The reindeer took a sudden nap...', '📉 A snowstorm is delaying the sleigh!',
+                '📉 The elves ate all the cookies!', '📉 The chimneys are too small this year!'];
+  const money = v => '$' + Math.round(v).toLocaleString('en-US');
+  const GREEN = '#2f9e6b', RED = '#d9465f', INK = '#4b2d2d';
+  box.innerHTML = `<div class="trade-top"><span id="tq"></span><span>🎯 Goal ${money(GOAL)}</span></div>
+    <div class="news" id="tn"></div>
+    <canvas class="chart" id="tc"></canvas>
+    <div class="tbar"><i id="tb"></i></div>
+    <div class="tinfo" id="ti"></div>
+    <div class="trade-btns" id="tbuys"></div>
+    <div class="trade-btns" id="tsells"></div>
+    <div class="small" id="tm" style="min-height:1.6em;margin-top:8px"></div>`;
+  const cvs = document.getElementById('tc'), ctx = cvs.getContext('2d');
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = cvs.clientWidth, H = cvs.clientHeight;
+  cvs.width = W * dpr; cvs.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const news = document.getElementById('tn'), msg = document.getElementById('tm');
+  // ปุ่ม Buy / Sell (25% / 50% / All)
+  const PCT = [[.25, '25%'], [.5, '50%'], [1, 'All']];
+  const buyBs = PCT.map(([f, l]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Buy ' + l; b.onclick = () => trade(true, f); document.getElementById('tbuys').appendChild(b); return b; });
+  const sellBs = PCT.map(([f, l]) => { const b = document.createElement('button'); b.className = 'btn light'; b.textContent = 'Sell ' + l; b.onclick = () => trade(false, f); document.getElementById('tsells').appendChild(b); return b; });
+  let candles, dirs, t, cash, shares, cost, marks, timer = 0, over;     // cost = ต้นทุนเฉลี่ยต่อหุ้น
+  const timers = [];
+  const price = () => candles[candles.length - 1].c;
+  const equity = () => cash + shares * price();
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const lo = Math.min(...candles.map(c => c.l)) * .97, hi = Math.max(...candles.map(c => c.h)) * 1.03;
+    const step = (W - 24) / TOTAL, X = i => 12 + step * (i + .5), Y = v => H - 12 - (v - lo) / ((hi - lo) || 1) * (H - 24);
+    ctx.strokeStyle = '#d6e4f0'; ctx.lineWidth = 1;
+    for (let g = 1; g < 4; g++) { ctx.beginPath(); ctx.moveTo(0, H * g / 4); ctx.lineTo(W, H * g / 4); ctx.stroke(); }
+    if (shares > 0) {                                            // เส้นประ = ต้นทุนเฉลี่ยของเรา
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = '#f5b942'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, Y(cost)); ctx.lineTo(W, Y(cost)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    const bw = Math.max(4, step * .6);
+    candles.forEach((c, i) => {                                  // แท่งเทียน: เขียว = ขึ้น แดง = ลง
+      const col = c.c >= c.o ? GREEN : RED, x = X(i);
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x, Y(c.h)); ctx.lineTo(x, Y(c.l)); ctx.stroke();
+      const top = Y(Math.max(c.o, c.c)), bh = Math.max(2, Math.abs(Y(c.o) - Y(c.c)));
+      ctx.fillStyle = col; ctx.fillRect(x - bw / 2, top, bw, bh); ctx.strokeRect(x - bw / 2, top, bw, bh);
+    });
+    marks.forEach(m => {                                         // ▲ = ซื้อ  ▼ = ขาย
+      const x = X(m.i), y = m.buy ? Y(candles[m.i].l) + 4 : Y(candles[m.i].h) - 4;
+      ctx.fillStyle = m.buy ? '#1f6b49' : '#a82a41'; ctx.beginPath();
+      if (m.buy) { ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 11); ctx.lineTo(x + 6, y + 11); }
+      else { ctx.moveTo(x, y); ctx.lineTo(x - 6, y - 11); ctx.lineTo(x + 6, y - 11); }
+      ctx.closePath(); ctx.fill();
+    });
+    ctx.fillStyle = INK; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText('$SANT ' + price().toFixed(1), W - 8, 15);
+  }
+  function hud() {
+    document.getElementById('tq').textContent = `💰 ${money(equity())}`;
+    document.getElementById('tb').style.width = (t / TOTAL * 100) + '%';
+    const pl = shares > 0 ? (price() / cost - 1) * 100 : 0;
+    document.getElementById('ti').innerHTML = `Cash ${money(cash)} · Shares ${shares.toFixed(1)}` +
+      (shares > 0 ? ` · <b class="${pl >= 0 ? 'up' : 'dn'}">${pl >= 0 ? '+' : ''}${pl.toFixed(1)}%</b>` : '');
+    buyBs.forEach(b => b.disabled = over || cash < 1);
+    sellBs.forEach(b => b.disabled = over || shares <= 0);
+  }
+  function trade(buy, f) {
+    if (over) return;
+    const p = price();
+    if (buy) {
+      const spend = f === 1 ? cash : cash * f, n = spend / p;
+      cost = (cost * shares + spend) / (shares + n); shares += n; cash -= spend;
+    } else {
+      const n = f === 1 ? shares : shares * f;
+      shares -= n; cash += n * p; if (shares < 1e-6) { shares = 0; cash = equity(); }
+    }
+    marks.push({ i: candles.length - 1, buy }); draw(); hud();
+    if (equity() >= GOAL) win();
+  }
+  function announce(dir) {
+    const list = dir === 'up' ? BULL : BEAR;
+    news.textContent = list[Math.floor(Math.random() * list.length)];
+    news.className = 'news ' + (dir === 'up' ? 'bull' : 'bear');
+  }
+  function win() {
+    over = true; clearInterval(timer); hud();
+    msg.textContent = 'Goal reached! 🎉'; timers.push(setTimeout(done, 1300));
+  }
+  function lose() {
+    over = true; clearInterval(timer); hud();
+    msg.innerHTML = `Market closed at ${money(equity())}. So close!<br><button class="btn light" id="tretry" style="margin-top:6px;font-size:.95rem;padding:7px 18px">Try again</button>`;
+    document.getElementById('tretry').onclick = newRound;
+  }
+  function step() {
+    if (over) return;
+    const w = Math.floor(t / PER);
+    if (t > 0 && t % PER === 0) announce(dirs[w]);               // ข่าวใหม่ทุกต้นช่วง
+    const o = price();
+    // ✏️ ความแรงของกราฟ: drift = แนวโน้มตามข่าว | noise = สั่นมั่วๆ (เพิ่ม noise = เดายากขึ้น)
+    const drift = (dirs[w] === 'up' ? 1 : -1) * (.012 + Math.random() * .02), noise = (Math.random() - .5) * .03;
+    const c = Math.max(20, o * (1 + drift + noise));
+    candles.push({ o, c, h: Math.max(o, c) * (1 + Math.random() * .012), l: Math.min(o, c) * (1 - Math.random() * .012) });
+    t++; draw(); hud();
+    if (equity() >= GOAL) win(); else if (t >= TOTAL) lose();
+  }
+  function newRound() {
+    dirs = shuffle(['up', 'up', 'up', 'up', 'down', 'down']);   // ขึ้น 4 ช่วง ลง 2 ช่วง (สลับกันมั่วๆ)
+    candles = [{ o: 100, c: 100, h: 101, l: 99 }]; t = 0; cash = START; shares = 0; cost = 0; marks = []; over = false; msg.textContent = '';
+    announce(dirs[0]); draw(); hud();
+    clearInterval(timer); timer = setInterval(step, TICK);
+  }
+  newRound();
+  cleanup = () => { clearInterval(timer); timers.forEach(clearTimeout); };
+}
+
+/* ---------- เกม 6: ขูดหิมะหาความลับ ---------- */
+function gameScratch(s, box, done) {
+  box.innerHTML = `<div class="stat" id="scs">❄️ 0%</div>
+    <div class="scratch" id="sc"><div class="secret"><div class="big">${s.secretIcon || '💌'}</div>
+      <p class="note" style="margin:4px 10px">${s.secret}</p></div><canvas id="scv"></canvas></div>`;
+  const wrap = document.getElementById('sc'), cv2 = document.getElementById('scv'), ctx = cv2.getContext('2d');
+  const stat = document.getElementById('scs');
+  const dpr = Math.min(2, window.devicePixelRatio || 1), w = wrap.clientWidth, h = wrap.clientHeight;
+  cv2.width = w * dpr; cv2.height = h * dpr; ctx.scale(dpr, dpr);
+
+  // วาดหิมะปิดทับ
+  const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f4f9fe'); g.addColorStop(1, '#c9dff1');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#fff';
+  for (let i = 0; i < 80; i++) { ctx.beginPath(); ctx.arc(Math.random() * w, Math.random() * h, 2 + Math.random() * 5, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#4b2d2d'; ctx.font = '600 20px Fredoka, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Scratch here ❄️', w / 2, h / 2 + 7);
+  ctx.globalCompositeOperation = 'destination-out';              // จากนี้ไปการวาด = การขูดออก
+  ctx.lineWidth = 46; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  let drawing = false, last = null, finished = false, moves = 0;
+  const pos = e => { const r = cv2.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const stroke = (a, b) => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x + .01, b.y); ctx.stroke(); };
+  function check() {
+    if (finished) return;
+    const d = ctx.getImageData(0, 0, cv2.width, cv2.height).data;
+    let clear = 0, n = 0;
+    for (let i = 3; i < d.length; i += 4 * 37) { n++; if (d[i] < 25) clear++; }
+    const pr = clear / n;
+    stat.textContent = `❄️ ${Math.min(100, Math.round(pr / .5 * 100))}%`;
+    if (pr >= .5) { finished = true; cv2.style.transition = 'opacity .6s'; cv2.style.opacity = 0; setTimeout(done, 1600); }
+  }
+  cv2.onpointerdown = e => { drawing = true; last = pos(e); cv2.setPointerCapture(e.pointerId); stroke(last, last); };
+  cv2.onpointermove = e => { if (!drawing) return; const p = pos(e); stroke(last, p); last = p; if (++moves % 8 === 0) check(); };
+  cv2.onpointerup = cv2.onpointercancel = () => { drawing = false; check(); };
+}
+
+/* ---------- เกม 7: ควิซ ---------- */
+function gameQuiz(s, box, done) {
+  let n = 0;
+  const timers = []; let onKey = null;
+  const next = () => timers.push(setTimeout(() => ++n < s.questions.length ? ask() : done(), 600));
+  const ask = () => {
+    if (onKey) { document.removeEventListener('keydown', onKey); onKey = null; }
+    const q = s.questions[n];
+    const head = `<p class="stat">Question ${n + 1} of ${s.questions.length}</p><p><b>${q.q}</b></p>`;
+    if (q.code) {                                         // ข้อกรอกรหัสตัวเลข
+      const code = String(q.code).replace(/\D/g, '');
+      let entry = '', locked = false;
+      box.innerHTML = head + `<div class="code-slots" id="cs">${code.split('').map(() => '<div class="cslot"></div>').join('')}</div>
+        <p class="small" id="cmsg" style="min-height:1.5em;margin:4px 0"></p>
+        <div class="keypad">${['1','2','3','4','5','6','7','8','9','✕','0','⌫'].map(k => `<button class="key" data-k="${k}">${k}</button>`).join('')}</div>`;
+      const slots = box.querySelectorAll('.cslot'), msg = document.getElementById('cmsg'), cs = document.getElementById('cs');
+      const paint = () => slots.forEach((el, i) => { el.textContent = entry[i] || ''; el.classList.toggle('on', i < entry.length); });
+      const press = k => {
+        if (locked) return;
+        if (k === '⌫') entry = entry.slice(0, -1); else if (k === '✕') entry = ''; else if (entry.length < code.length) entry += k;
+        paint(); msg.textContent = '';
+        if (entry.length < code.length) return;
+        locked = true;
+        timers.push(setTimeout(() => {
+          if (entry === code) { slots.forEach(el => el.classList.add('ok')); msg.textContent = 'Correct! 🎉'; next(); }
+          else {
+            cs.classList.add('shake'); msg.textContent = 'Not quite... try again 💕';
+            timers.push(setTimeout(() => { cs.classList.remove('shake'); entry = ''; paint(); locked = false; }, 600));
+          }
+        }, 300));
+      };
+      box.querySelectorAll('.key').forEach(b => b.onclick = () => press(b.dataset.k));
+      onKey = e => { if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); };
+      document.addEventListener('keydown', onKey);
+      return;
+    }
+    box.innerHTML = head + q.options.map((o, i) => `<button class="btn opt" data-i="${i}">${o}</button>`).join('');
+    box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (+b.dataset.i === q.answer) { b.classList.add('right'); next(); }
+      else { b.classList.add('shake'); b.textContent += '  (try again 💕)'; b.disabled = true; }
+    });
+  };
+  ask();
+  cleanup = () => { timers.forEach(clearTimeout); if (onKey) document.removeEventListener('keydown', onKey); };
+}
+
+/* ---------- หิมะตก + confetti (ตกแต่ง) ---------- */
+const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+let W, H, flakes = [], bits = [];
+const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+addEventListener('resize', resize); resize();
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+for (let i = 0; i < (reduce ? 0 : 60); i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 3, s: .35 + Math.random() * .9 });
+function burst(n) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) bits.push({ x: W / 2, y: H / 3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 11 - 2,
+    c: ['#d9465f', '#f5b942', '#fff6e6', '#5fd39a', '#ff9ed0'][i % 5], life: 130 });
+}
+(function draw() {
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = 'rgba(255,255,255,.9)';
+  flakes.forEach(f => {
+    f.y += f.s; f.x += Math.sin(f.y / 40) * .4;
+    if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill();
+  });
+  bits = bits.filter(b => b.life-- > 0);
+  bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .25; cx.fillStyle = b.c; cx.fillRect(b.x, b.y, 8, 5); });
+  requestAnimationFrame(draw);
+})();
+
+intro();   // เริ่มเกม
+</script>
+</body>
+</html>
